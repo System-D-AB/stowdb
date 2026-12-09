@@ -1,0 +1,9 @@
+@model Blankslate
+<div class="Blankslate">
+    <h3>@Model.Title</h3>
+    <p>@Model.Body</p>
+    @if (Model.ActionHref is not null)
+    {
+        <a href="@Model.ActionHref" class="btn btn-primary btn-sm" vx-get vx-target="#pane">@Model.ActionText</a>
+    }
+</div>

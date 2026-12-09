@@ -1,0 +1,5 @@
+@model string
+@{
+    var ready = Model.Equals("Ready", StringComparison.OrdinalIgnoreCase);
+}
+<span class="Label @(ready ? "Label--success" : "Label--attention")">@Model</span>

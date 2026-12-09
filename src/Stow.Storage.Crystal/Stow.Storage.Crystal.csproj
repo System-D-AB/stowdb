@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 229, 235 (V62): StowDB's engine on SystemD.Crystal. It adapts
+       the kernel to IStowEngine and is the only Crystal project that references Stow: Stow.Layout, Stow.Planning
+       and Stow.Execution never do. With Stow.Storage.Kernel it is one of the two projects that reference
+       SystemD.Crystal (235 R1.2). Crystal's settings (nullable on, warnings as errors) apply here as in src/Crystal. -->
+
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PublishAot>false</PublishAot>
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SystemD.Crystal" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Spec 005: CrystalBackups.HoldRoot, the seam that holds the real backup-root lock at an exact point. -->
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>Stow.Server.IntegrationTests</_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>Stow.Tools.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Stow.Storage.Kernel\Stow.Storage.Kernel.csproj" />
+    <ProjectReference Include="..\Stow.Planning\Stow.Planning.csproj" />
+    <ProjectReference Include="..\Stow.Execution\Stow.Execution.csproj" />
+    <ProjectReference Include="..\Stow.Engine\Stow.Engine.csproj" />
+  </ItemGroup>
+
+</Project>

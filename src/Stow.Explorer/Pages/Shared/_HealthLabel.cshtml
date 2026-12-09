@@ -1,0 +1,2 @@
+@model (bool Ok, string Yes, string No)
+<span class="Label @(Model.Ok ? "Label--success" : "Label--danger")">@(Model.Ok ? Model.Yes : Model.No)</span>

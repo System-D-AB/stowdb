@@ -1,0 +1,40 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/Stow.Sample.Shop/Stow.Sample.Shop.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Stow.Engine/Stow.Engine.csproj" />
+    <Project Path="src/Stow.Algebra.Reference/Stow.Algebra.Reference.csproj" />
+    <Project Path="src/Stow.Algebra/Stow.Algebra.csproj" />
+    <Project Path="src/Stow.Analyzers/Stow.Analyzers.csproj" />
+    <Project Path="src/Stow.Client/Stow.Client.csproj" />
+    <Project Path="src/Stow.Execution/Stow.Execution.csproj" />
+    <Project Path="src/Stow.Explorer/Stow.Explorer.csproj" />
+    <Project Path="src/Stow.Hosting/Stow.Hosting.csproj" />
+    <Project Path="src/Stow.Layout/Stow.Layout.csproj" />
+    <Project Path="src/Stow.Planning/Stow.Planning.csproj" />
+    <Project Path="src/Stow.Server.Host/Stow.Server.Host.csproj" />
+    <Project Path="src/Stow.Server.Local/Stow.Server.Local.csproj" />
+    <Project Path="src/Stow.Server/Stow.Server.csproj" />
+    <Project Path="src/Stow.Storage.Crystal/Stow.Storage.Crystal.csproj" />
+    <Project Path="src/Stow.Storage.Kernel/Stow.Storage.Kernel.csproj" />
+    <Project Path="src/Stow.Tools/Stow.Tools.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Stow.Algebra.Tests/Stow.Algebra.Tests.csproj" />
+    <Project Path="tests/Stow.Analyzers.Tests/Stow.Analyzers.Tests.csproj" />
+    <Project Path="tests/Stow.Architecture.Tests/Stow.Architecture.Tests.csproj" />
+    <Project Path="tests/Stow.Client.Tests/Stow.Client.Tests.csproj" />
+    <Project Path="tests/Stow.Execution.Tests/Stow.Execution.Tests.csproj" />
+    <Project Path="tests/Stow.Http.Conformance/Stow.Http.Conformance.csproj" />
+    <Project Path="tests/Stow.Index.Conformance/Stow.Index.Conformance.csproj" />
+    <Project Path="tests/Stow.Layout.Tests/Stow.Layout.Tests.csproj" />
+    <Project Path="tests/Stow.LoadHarness/Stow.LoadHarness.csproj" />
+    <Project Path="tests/Stow.Planning.Tests/Stow.Planning.Tests.csproj" />
+    <Project Path="tests/Stow.Server.Host.Tests/Stow.Server.Host.Tests.csproj" />
+    <Project Path="tests/Stow.Server.IntegrationTests/Stow.Server.IntegrationTests.csproj" />
+    <Project Path="tests/Stow.Server.Tests/Stow.Server.Tests.csproj" />
+    <Project Path="tests/Stow.Storage.Kernel.Tests/Stow.Storage.Kernel.Tests.csproj" />
+    <Project Path="tests/Stow.Tools.Tests/Stow.Tools.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Stow.Planning\Stow.Planning.csproj" />
+    <ProjectReference Include="..\Stow.Layout\Stow.Layout.csproj" />
+  </ItemGroup>
+
+</Project>

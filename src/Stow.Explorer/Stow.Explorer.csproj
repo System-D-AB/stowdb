@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Stow.Client\Stow.Client.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Spec 007-0 R9: the hypermedia mechanism. The Explorer uses its public API only. -->
+    <PackageReference Include="Vaxel.AspNetCore" />
+    <PackageReference Include="Vaxel.Analyzers">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>

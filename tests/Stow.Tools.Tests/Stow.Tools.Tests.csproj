@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Spec 006 R8.1: the tests run `stowdb` as a process. Referenced only so that it is built first. -->
+    <ProjectReference Include="..\..\src\Stow.Tools\Stow.Tools.csproj" ReferenceOutputAssembly="false" />
+    <!-- Servers and stores to run it against: the development host, and the backup-root seam. -->
+    <ProjectReference Include="..\..\src\Stow.Server.Local\Stow.Server.Local.csproj" />
+    <ProjectReference Include="..\..\src\Stow.Storage.Crystal\Stow.Storage.Crystal.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="FluentAssertions" />
+  </ItemGroup>
+
+</Project>

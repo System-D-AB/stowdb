@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The server side's engine contract: what crosses between the HTTP host (Stow.Server) and the storage
+       adapter (Stow.Storage.Crystal). It references nothing but the framework, and only the server side
+       references it (spec 008, R3). Applications never see it: the client owns its own types (Stow.Client),
+       and the wire is the only contract between the two. Stow.Architecture.Tests enforce both. -->
+
+</Project>

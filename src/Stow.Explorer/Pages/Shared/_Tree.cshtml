@@ -1,0 +1,67 @@
+@model TreeModel
+@* The navigation tree (spec 007-0 R6.2). Every node is a real link; a database's children are rendered when it is the
+   one shown or when a filter is on; the context menu is a popover reachable from the ⋯ button and by right-click. *@
+<form method="get" action="/shell" class="Tree-filter" vx-get vx-target="#tree" vx-on="input | debounce 150 | distinct" role="search">
+    <input type="hidden" name="handler" value="Tree" />
+    <input id="tree-filter" type="search" name="filter" value="@Model.Filter" class="form-control input-sm" placeholder="Filter databases and boxes (/)" aria-label="Filter databases and boxes" />
+</form>
+<a href="@Addresses.Server" class="Tree-node Tree-server @(Model.ServerSelected ? "is-selected" : "")" vx-get vx-target="#pane">
+    <span class="Tree-label">@Model.ServerUrl</span>
+    <span class="Dot" title="Connected"></span>
+</a>
+@foreach (var db in Model.Databases)
+{
+    var dbSelected = string.Equals(db.Name, Model.SelectedDb, StringComparison.Ordinal) && Model.SelectedBox is null;
+    var menuId = "menu-db-" + Uri.EscapeDataString(db.Name);
+    <div class="Tree-row" data-island="context-menu" data-menu="@menuId">
+        <a href="@Addresses.Db(db.Name)" class="Tree-node @(dbSelected ? "is-selected" : "")" vx-get vx-target="#pane">
+            <span class="Tree-chevron @(db.Expanded ? "is-open" : "")">@(db.Expanded ? Octicons.ChevronDown(12) : Octicons.ChevronRight(12))</span>
+            @Octicons.Database(16)
+            <span class="Tree-label">@db.Name</span>
+            @if (db.IsInternal)
+            {
+                <span class="Label">internal</span>
+            }
+            @if (db.Boxes is { } boxes)
+            {
+                <span class="Counter">@boxes.Count</span>
+            }
+        </a>
+        <button type="button" class="btn-icon" popovertarget="@menuId" aria-label="Actions for @db.Name">⋯</button>
+    </div>
+    <div id="@menuId" class="Menu" popover data-island="menu-keys">
+        <a href="@Addresses.Db(db.Name)&newtab=1" vx-get vx-target="#pane">Open in new tab<span class="Menu-kbd">right-click</span></a>
+        <a href="@Addresses.Db(db.Name)" vx-get vx-target="#pane">Open here<span class="Menu-kbd">click</span></a>
+        <div class="Menu-sep"></div>
+        <a href="@Addresses.Db(db.Name)" vx-get vx-target="#pane">Refresh</a>
+    </div>
+    @if (db.Boxes is { } children)
+    {
+        <div class="Tree-children">
+            @foreach (var box in children.OrderBy(b => b.Name, StringComparer.Ordinal))
+            {
+                var boxSelected = string.Equals(db.Name, Model.SelectedDb, StringComparison.Ordinal) && string.Equals(box.Name, Model.SelectedBox, StringComparison.Ordinal);
+                var boxMenu = "menu-box-" + Uri.EscapeDataString(db.Name) + "-" + Uri.EscapeDataString(box.Name);
+                <div class="Tree-row" data-island="context-menu" data-menu="@boxMenu">
+                    <a href="@Addresses.Documents(db.Name, box.Name)" class="Tree-node Tree-box @(boxSelected ? "is-selected" : "")" vx-get vx-target="#pane">
+                        @Octicons.Table(16)
+                        <span class="Tree-label">@box.Name</span>
+                    </a>
+                    <button type="button" class="btn-icon" popovertarget="@boxMenu" aria-label="Actions for @box.Name">⋯</button>
+                </div>
+                <div id="@boxMenu" class="Menu" popover data-island="menu-keys">
+                    <a href="@Addresses.Documents(db.Name, box.Name)&newtab=1" vx-get vx-target="#pane">Open in new tab<span class="Menu-kbd">right-click</span></a>
+                    <a href="@Addresses.Documents(db.Name, box.Name)" vx-get vx-target="#pane">Open here<span class="Menu-kbd">click</span></a>
+                    <div class="Menu-sep"></div>
+                    <a href="@Addresses.Schema(db.Name, box.Name)" vx-get vx-target="#pane">Schema</a>
+                    <a href="@Addresses.Indexes(db.Name, box.Name)" vx-get vx-target="#pane">Indexes</a>
+                </div>
+            }
+            <a href="@Addresses.Db(db.Name)#new-box" class="Tree-node Tree-new" vx-get vx-target="#pane">@Octicons.Plus(14) New box</a>
+        </div>
+    }
+}
+<div class="Tree-sep"></div>
+<a href="@Addresses.Principals" class="Tree-node @(Model.PrincipalsSelected ? "is-selected" : "")" vx-get vx-target="#pane">@Octicons.Key(16)<span class="Tree-label">Principals</span></a>
+<a href="@Addresses.Operations" class="Tree-node @(Model.OperationsSelected ? "is-selected" : "")" vx-get vx-target="#pane">@Octicons.Pulse(16)<span class="Tree-label">Operations</span></a>
+<div class="Tree-resize" data-island="tree-resize" aria-hidden="true"></div>

@@ -1,0 +1,32 @@
+@model TabsModel
+@* Tabs are URLs (spec 007-0 R6.3): each tab is a link to the address it last showed; Close is a form. *@
+@foreach (var t in Model.Tabs)
+{
+    var menuId = "menu-tab-" + Model.Tabs.IndexOf(t);
+    <span class="Tab @(t.Selected ? "is-selected" : "")" data-island="context-menu" data-menu="@menuId" aria-current="@(t.Selected ? "page" : null)" vx-class:is-dirty="@(t.Selected ? "draftDirty" : "false")">
+        <a href="@t.Tab.Url" vx-get vx-target="#pane">
+            @if (t.Subtitle.Length > 0)
+            {
+                <span class="Tab-db">@t.Subtitle</span>
+            }
+            @t.Title
+            @if (t.Ordinal > 1)
+            {
+                <span class="Label Tab-ordinal">@t.Ordinal</span>
+            }
+        </a>
+        <form method="post" action="/shell?handler=Close" vx-post vx-target="#tabs">
+            <input type="hidden" name="index" value="@Model.Tabs.IndexOf(t)" />
+            <input type="hidden" name="url" value="@t.Tab.Url" />
+            <button type="submit" class="btn-icon" aria-label="Close tab @t.Subtitle @t.Title">@Octicons.X(12)</button>
+        </form>
+    </span>
+    <div id="@menuId" class="Menu" popover data-island="menu-keys">
+        <a href="@t.Tab.Url&newtab=1" vx-get vx-target="#pane">Duplicate tab</a>
+        <div class="Menu-sep"></div>
+        <form method="post" action="/shell?handler=Close" vx-post vx-target="#tabs"><input type="hidden" name="index" value="@Model.Tabs.IndexOf(t)" /><input type="hidden" name="url" value="@t.Tab.Url" /><button type="submit">Close</button></form>
+        <form method="post" action="/shell?handler=CloseOthers" vx-post vx-target="#tabs"><input type="hidden" name="index" value="@Model.Tabs.IndexOf(t)" /><input type="hidden" name="url" value="@t.Tab.Url" /><button type="submit">Close others</button></form>
+        <form method="post" action="/shell?handler=CloseAll" vx-post vx-target="#tabs"><input type="hidden" name="url" value="@t.Tab.Url" /><button type="submit">Close all</button></form>
+    </div>
+}
+<span class="TabStrip-hint">A box opens in the current tab; right-click for a new one</span>

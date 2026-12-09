@@ -1,0 +1,51 @@
+@model Stow.Explorer.Pages.ServerModel
+@* The server pane (spec 007 R8.1): databases, create, drop by typed name. *@
+<div class="PaneHeader">
+    <div class="PaneTitle">
+        <h1>@Model.ServerUrl</h1>
+        <span class="Label">@(Model.IsLocal ? "local" : "remote")</span>
+    </div>
+    <nav class="UnderlineNav" aria-label="Server views">
+        <a href="@Addresses.Server" aria-current="page" vx-get vx-target="#pane">Databases <span class="Counter">@Model.Databases.Count</span></a>
+        <a href="@Addresses.Principals" vx-get vx-target="#pane">Principals</a>
+        <a href="@Addresses.Operations" vx-get vx-target="#pane">Operations</a>
+    </nav>
+</div>
+
+<partial name="_WirePath" model='new WirePath("GET", "/v2/dbs", Standalone: true)' />
+
+<div class="Toolbar">
+    <form method="post" asp-page="/Server" asp-page-handler="Create" class="row" vx-post vx-target="#pane" id="new-database">
+        <input type="text" name="name" class="form-control input-sm mono" placeholder="new database name" aria-label="New database name" required pattern="[A-Za-z0-9_\-]+" />
+        <button type="submit" class="btn btn-sm btn-primary" disabled="@(!Model.IsAdmin)" title="@(Model.IsAdmin ? null : "Needs the admin role")">@Octicons.Plus(14) New database</button>
+    </form>
+    <div class="grow"></div>
+    <p class="small muted">A reader sees Create and Drop disabled, with the role they need.</p>
+</div>
+
+@if (Model.Databases.Count == 0)
+{
+    <div class="Card"><partial name="_Blankslate" model='new Blankslate("No databases", "Create one above to start.")' /></div>
+}
+else
+{
+    <div class="Card" id="databases">
+        @foreach (var db in Model.Databases)
+        {
+            var dialog = "drop-db-" + System.Text.RegularExpressions.Regex.Replace(db.Name, @"[^A-Za-z0-9:_-]", "_");
+            <div class="ListRow">
+                @Octicons.Database(16)
+                <div class="ListRow-body">
+                    <a href="@Addresses.Db(db.Name)" class="mono" vx-get vx-target="#pane"><strong>@db.Name</strong></a>
+                    @if (db.IsInternal)
+                    {
+                        <span class="Label">internal</span>
+                    }
+                </div>
+                <a href="@Addresses.Db(db.Name)" class="btn btn-sm" vx-get vx-target="#pane">Open</a>
+                <button type="button" class="btn btn-sm btn-danger" vx-on="click | set confirmText = ''; click | showModal #@dialog" disabled="@(!Model.IsAdmin)" title="@(Model.IsAdmin ? null : "Needs the admin role")">Drop…</button>
+            </div>
+            <partial name="_GuardedDelete" model='new GuardedDelete(dialog, $"Drop database {db.Name}?", "This deletes every box, document and index in it. It cannot be undone.", db.Name, "/server?handler=Drop", "Drop database", new[] { ("name", db.Name) })' />
+        }
+    </div>
+}

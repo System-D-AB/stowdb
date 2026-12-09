@@ -1,0 +1,2 @@
+200
+{"items":[{"id":"01920000000070008000000000000001","revision":1,"document":{"id":"01920000000070008000000000000001","status":"paid","total":100,"name":"Zoë"}},{"id":"01920000000070008000000000000002","revision":1,"document":{"id":"01920000000070008000000000000002","status":"paid","total":200.50,"note":null}}],"hasMore":true,"continuationToken":"eyJsYXN0SWQiOiIwMTkyMDAwMDAwMDA3MDAwODAwMDAwMDAwMDAwMDAwMiJ9","next":"eyJsYXN0SWQiOiIwMTkyMDAwMDAwMDA3MDAwODAwMDAwMDAwMDAwMDAwMiJ9"}

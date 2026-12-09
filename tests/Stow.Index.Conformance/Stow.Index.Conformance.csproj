@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 038 A4 / design § 1: reuse 036's oracle, predicate and classifier. Reference, never copy. -->
+    <ProjectReference Include="..\Stow.Http.Conformance\Stow.Http.Conformance.csproj" />
+    <ProjectReference Include="..\..\src\Stow.Server\Stow.Server.csproj" />
+    <ProjectReference Include="..\..\src\Stow.Server.Local\Stow.Server.Local.csproj" />
+    <ProjectReference Include="..\..\src\Stow.Client\Stow.Client.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="FluentAssertions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 229 R15: skip by name on the engine a test does not describe. -->
+  </ItemGroup>
+
+</Project>

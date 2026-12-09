@@ -1,0 +1,9 @@
+#!/bin/sh
+# Playbook § 7: no commit message carries the mark of the tool that produced the work.
+# Enable once per clone:  git config core.hooksPath scripts/git-hooks
+if grep -i -q -E 'co-authored-by:|generated (with|by) \[|'"$(printf '\360\237\244\226')" "$1"; then
+    echo "Refused: the commit message carries a co-author trailer or a 'generated with' line (playbook § 7)." >&2
+    echo "Remove it and commit again." >&2
+    exit 1
+fi
+exit 0

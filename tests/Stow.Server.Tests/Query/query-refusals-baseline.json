@@ -1,0 +1,322 @@
+[
+  {
+    "Id": "top_wher_typo",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "wher"
+  },
+  {
+    "Id": "top_tkae_typo",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "tkae"
+  },
+  {
+    "Id": "top_extra_key",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "unknown"
+  },
+  {
+    "Id": "top_not_object",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "$"
+  },
+  {
+    "Id": "take_zero",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "take"
+  },
+  {
+    "Id": "take_negative",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "take"
+  },
+  {
+    "Id": "take_above_ceiling",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "take"
+  },
+  {
+    "Id": "take_string",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "take"
+  },
+  {
+    "Id": "take_decimal",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "take"
+  },
+  {
+    "Id": "take_boolean",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "take"
+  },
+  {
+    "Id": "after_empty_string",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "after"
+  },
+  {
+    "Id": "after_whitespace",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "after"
+  },
+  {
+    "Id": "after_number",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "after"
+  },
+  {
+    "Id": "select_not_array",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "select"
+  },
+  {
+    "Id": "select_empty_string",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "select[0]"
+  },
+  {
+    "Id": "select_number_item",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "select[0]"
+  },
+  {
+    "Id": "ids_not_array",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "ids"
+  },
+  {
+    "Id": "ids_empty_array",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "ids"
+  },
+  {
+    "Id": "ids_empty_string_item",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "ids[0]"
+  },
+  {
+    "Id": "ids_combined_with_where",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "ids"
+  },
+  {
+    "Id": "explain_not_boolean",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "explain"
+  },
+  {
+    "Id": "count_with_sort",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "sort"
+  },
+  {
+    "Id": "count_with_take",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "take"
+  },
+  {
+    "Id": "count_with_ids",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "ids"
+  },
+  {
+    "Id": "count_with_select",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "select"
+  },
+  {
+    "Id": "count_with_after",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "after"
+  },
+  {
+    "Id": "where_not_object",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where"
+  },
+  {
+    "Id": "where_string",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where"
+  },
+  {
+    "Id": "eq_null_refused",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.status"
+  },
+  {
+    "Id": "eq_null_in_op_obj",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.status.eq"
+  },
+  {
+    "Id": "eq_array_refused",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.status"
+  },
+  {
+    "Id": "empty_op_obj_refused",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.status"
+  },
+  {
+    "Id": "prefix_number_refused",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.status.prefix"
+  },
+  {
+    "Id": "prefix_empty_string_refused",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.status.prefix"
+  },
+  {
+    "Id": "in_scalar_refused",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.status.in"
+  },
+  {
+    "Id": "in_empty_array_refused",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.status.in"
+  },
+  {
+    "Id": "in_heterogeneous_refused",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.status.in"
+  },
+  {
+    "Id": "exists_string_refused",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.status.exists"
+  },
+  {
+    "Id": "exists_number_refused",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.status.exists"
+  },
+  {
+    "Id": "contains_object_refused",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.status.contains"
+  },
+  {
+    "Id": "conflicting_non_range_ops",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.status"
+  },
+  {
+    "Id": "multiple_lower_bounds",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.amount.gte"
+  },
+  {
+    "Id": "multiple_upper_bounds",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.amount.lte"
+  },
+  {
+    "Id": "unknown_op_with_suggestion",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.amount.gtw"
+  },
+  {
+    "Id": "not_operator_refused",
+    "ExpectedCode": "shape_refused",
+    "ExpectedPath": "where.status.not"
+  },
+  {
+    "Id": "ne_operator_refused",
+    "ExpectedCode": "shape_refused",
+    "ExpectedPath": "where.status.ne"
+  },
+  {
+    "Id": "nin_operator_refused",
+    "ExpectedCode": "shape_refused",
+    "ExpectedPath": "where.status.nin"
+  },
+  {
+    "Id": "regex_operator_refused",
+    "ExpectedCode": "shape_refused",
+    "ExpectedPath": "where.status.regex"
+  },
+  {
+    "Id": "dollar_prefixed_op_refused",
+    "ExpectedCode": "shape_refused",
+    "ExpectedPath": "where.status.$gt"
+  },
+  {
+    "Id": "top_level_not_refused",
+    "ExpectedCode": "shape_refused",
+    "ExpectedPath": "where.not"
+  },
+  {
+    "Id": "top_level_ne_refused",
+    "ExpectedCode": "shape_refused",
+    "ExpectedPath": "where.ne"
+  },
+  {
+    "Id": "composition_mixed_with_sibling_field",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where"
+  },
+  {
+    "Id": "composition_mixed_two_keys",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.and"
+  },
+  {
+    "Id": "composition_empty_array",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.all"
+  },
+  {
+    "Id": "composition_not_array",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.all"
+  },
+  {
+    "Id": "composition_element_not_object",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.all[0]"
+  },
+  {
+    "Id": "composition_uppercase_refused",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.AND"
+  },
+  {
+    "Id": "sort_two_fields_array",
+    "ExpectedCode": "shape_refused",
+    "ExpectedPath": "sort"
+  },
+  {
+    "Id": "sort_two_fields_object",
+    "ExpectedCode": "shape_refused",
+    "ExpectedPath": "sort"
+  },
+  {
+    "Id": "sort_invalid_direction",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "sort.status"
+  },
+  {
+    "Id": "sort_long_form_unknown_prop",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "sort.extra"
+  },
+  {
+    "Id": "long_form_unknown_prop",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.extra"
+  },
+  {
+    "Id": "long_form_missing_field",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.field"
+  },
+  {
+    "Id": "long_form_missing_operator",
+    "ExpectedCode": "invalid_parameter",
+    "ExpectedPath": "where.operator"
+  }
+]

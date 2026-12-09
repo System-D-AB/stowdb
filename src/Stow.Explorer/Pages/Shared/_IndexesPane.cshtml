@@ -1,0 +1,103 @@
+@model Stow.Explorer.Pages.IndexesModel
+@{ var m = Model; }
+<partial name="_BoxHeader" model='new BoxHeader(m.Db, m.Box, m.IdType, "indexes", m.Address(), m.Indexes.Count)' />
+
+<div class="Split" vx-sse="/_vaxel/stream">
+<div class="Split-main">
+    <partial name="_WirePath" model='new WirePath("GET", $"/v2/dbs/{m.Db}/boxes/{m.Box}/indexes", Standalone: true)' />
+
+    <div class="Toolbar">
+        <p class="Field-hint grow">A box answers only what an index serves. Each row says which queries it makes possible.</p>
+        <a href="@m.Address(create: true)" class="btn btn-sm btn-primary" vx-get vx-target="#pane" aria-disabled="@(!m.CanOwn)" title="@(m.CanOwn ? null : "Needs the owner role on " + m.Db)">@Octicons.Plus(14) Create index</a>
+    </div>
+
+    <div class="Card Card-scroll">
+        <table class="Table Table--roomy">
+            <thead><tr><th>Name</th><th>Fields, in order</th><th>Kind</th><th>Answers</th><th>State</th><th><span class="vh">Actions</span></th></tr></thead>
+            <tbody>
+                <tr>
+                    <td><span class="mono"><strong>id</strong></span> <span class="Label">primary</span></td>
+                    <td><span class="Chip">id <span class="muted">@m.IdType</span></span></td>
+                    <td class="muted">key</td>
+                    <td class="mono muted">@(string.Join(", ", m.Queryable?.Fields.FirstOrDefault(f => f.Name == "id")?.Operators ?? new List<string> { "eq" })) · sort</td>
+                    <td><span class="Label Label--success">Ready</span></td>
+                    <td></td>
+                </tr>
+                @foreach (var ix in m.Indexes)
+                {
+                    <tr>
+                        <td><span class="mono"><strong>@ix.Name</strong></span> @if (ix.IsUnique) { <span class="Label Label--accent">unique</span> } @if (ix.IgnoreCase) { <span class="Label">ignore case</span> }</td>
+                        <td><div class="row-wrap">@for (var i = 0; i < ix.Fields.Count; i++) { <span class="Chip">@ix.Fields[i]@(i < ix.FieldIsArray.Count && ix.FieldIsArray[i] ? "[]" : "") <span class="muted">@(i < ix.FieldTypes.Count ? ix.FieldTypes[i] : "")@(i == ix.Fields.Count - 1 && ix.Direction.Equals("desc", StringComparison.OrdinalIgnoreCase) ? " ↓" : "")</span></span> }</div></td>
+                        <td class="muted">@ix.Kind.ToLowerInvariant()</td>
+                        <td id="ix-answers-@ix.Name" class="mono muted">@m.Answers(ix)</td>
+                        <td id="ix-state-@ix.Name"><partial name="_IndexStateBadge" model="ix.State" /></td>
+                        <td class="right">
+                            <form method="post" asp-page="/Indexes" asp-page-handler="Drop" vx-post vx-target="#pane" vx-confirm="Drop index @ix.Name? Queries on @string.Join(", ", ix.Fields) that only it answers will be refused with index_required until another index answers them.">
+                                <input type="hidden" name="db" value="@m.Db" /><input type="hidden" name="box" value="@m.Box" /><input type="hidden" name="name" value="@ix.Name" />
+                                <button type="submit" class="btn-icon btn-danger" aria-label="Drop index @ix.Name" title="@(m.CanOwn ? "Drop index" : "Needs the owner role on " + m.Db)" disabled="@(!m.CanOwn)">@Octicons.Trash(14)</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (m.Create)
+{
+    <aside class="SidePanel" aria-label="Create index">
+        <form method="post" asp-page="/Indexes" asp-page-handler="Create" vx-post vx-target="#pane">
+            <input type="hidden" name="db" value="@m.Db" /><input type="hidden" name="box" value="@m.Box" />
+            <div class="SidePanel-head">
+                <div class="grow"><h2>Create index</h2><div class="mono muted">@m.Db / @m.Box</div></div>
+                <a href="@m.Address(create: false)" class="btn-icon" vx-get vx-target="#pane" aria-label="Close">@Octicons.X(16)</a>
+            </div>
+            <div class="SidePanel-body">
+                <fieldset>
+                    <legend class="Field-label">Fields, in order</legend>
+                    <datalist id="shape-paths">@foreach (var p in m.ShapePaths) { <option value="@p"></option> }</datalist>
+                    <div class="stack">
+                    @for (var i = 0; i < m.Fields; i++)
+                    {
+                        <div class="row">
+                            <span class="mono muted">@(i + 1)</span>
+                            <input type="text" name="fieldPaths" value="@m.Draft.GetValueOrDefault($"path{i}")" class="form-control mono grow" list="shape-paths" placeholder="path, e.g. home.city or tags[]" aria-label="Field @(i + 1) path" />
+                            <select name="fieldTypes" class="form-select" aria-label="Field @(i + 1) type">
+                                @foreach (var t in new[] { "string", "number", "boolean", "timestamp", "guid" }) { <option value="@t" selected="@(t == m.Draft.GetValueOrDefault($"type{i}", "string"))">@t</option> }
+                            </select>
+                        </div>
+                    }
+                    </div>
+                    <div class="row mt-2">
+                        @if (m.Fields < 8) { <a href="@m.Address(create: true, fields: m.Fields + 1)" class="btn btn-sm btn-dashed" vx-get vx-target="#pane">+ Add field</a> }
+                        @if (m.Fields > 1) { <a href="@m.Address(create: true, fields: m.Fields - 1)" class="btn btn-sm btn-dashed" vx-get vx-target="#pane">− Remove last</a> }
+                    </div>
+                    <p class="Field-hint">Suggestions come from the box's observed shape. An array path is written <span class="mono">tags[]</span>.</p>
+                </fieldset>
+                <fieldset class="stack">
+                    <legend class="Field-label">Kind</legend>
+                    <label class="Radio"><input type="radio" name="kind" value="equality" checked="@(m.Draft.GetValueOrDefault("kind", "equality") == "equality")" /><span><strong>Equality</strong><span class="Field-hint">eq, in, exists</span></span></label>
+                    <label class="Radio"><input type="radio" name="kind" value="range" checked="@(m.Draft.GetValueOrDefault("kind") == "range")" /><span><strong>Range</strong><span class="Field-hint">adds gt, gte, lt, lte, prefix and sort on the last field</span></span></label>
+                </fieldset>
+                <div class="row">
+                    <label class="Field grow"><span class="Field-label">Direction</span>
+                        <select name="direction" class="form-select input-block">
+                            <option value="asc" selected="@(m.Draft.GetValueOrDefault("direction", "asc") == "asc")">ascending</option>
+                            <option value="desc" selected="@(m.Draft.GetValueOrDefault("direction") == "desc")">descending</option>
+                        </select>
+                    </label>
+                    <label class="Field grow"><span class="Field-label">Name</span><input type="text" name="indexName" value="@m.Draft.GetValueOrDefault("indexName")" class="form-control input-block mono" placeholder="blank: named from its fields" /></label>
+                </div>
+                <label class="Check"><input type="checkbox" name="unique" value="true" /><span><strong>Unique</strong><span class="Field-hint">No two documents may hold the same value.</span></span></label>
+                <label class="Check"><input type="checkbox" name="ignoreCase" value="true" /><span><strong>Ignore case</strong><span class="Field-hint">For string fields such as email or SKU.</span></span></label>
+                <partial name="_WirePath" model='new WirePath("POST", $"/v2/dbs/{m.Db}/boxes/{m.Box}/indexes", "{\"name\":…,\"fields\":[{\"path\":…,\"type\":…}],\"kind\":…,\"direction\":…,\"unique\":…,\"ignoreCase\":…}", Standalone: true)' />
+            </div>
+            <div class="SidePanel-foot">
+                <a href="@m.Address(create: false)" class="btn btn-sm" vx-get vx-target="#pane">Cancel</a>
+                <button type="submit" class="btn btn-sm btn-primary" disabled="@(!m.CanOwn)">Create index</button>
+            </div>
+        </form>
+    </aside>
+}
+</div>

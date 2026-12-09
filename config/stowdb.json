@@ -1,0 +1,73 @@
+{
+  // StowDB server configuration. Every setting is here with its default; change what you need.
+  // Paths are relative to this file's folder. `stowdbs --validate --config <this file>` checks it and prints
+  // what is in force. Any setting can be overridden by a STOWDB_ variable: api.port is STOWDB_API_PORT.
+
+  // ── Data and durability ──────────────────────────────────────────────
+  "dataDir": "../data",                    // this line's SystemD.Crystal store; keep nothing else in it
+  "durabilityMode": "Buffered",            // Buffered | Interval | Strict
+  "syncIntervalMs": 50,                    // how often the log is synced, in Interval mode
+
+  // ── API ──────────────────────────────────────────────────────────────
+  "api": {
+    "host": "127.0.0.1",                   // loopback; "0.0.0.0" to serve other machines (needs TLS and an admin)
+    "port": 5000,
+    "tls": {
+      "enabled": false,
+      "certificatePath": null,             // a PKCS#12 (.pfx) file
+      "certificatePassword": null          // keep it in the environment: STOWDB_API_TLS_CERTIFICATEPASSWORD
+    }
+  },
+
+  // ── Explorer ─────────────────────────────────────────────────────────
+  "explorer": {
+    "enabled": true,
+    "host": "127.0.0.1",                   // loopback; exposing it needs TLS
+    "port": 5001,
+    "tls": {
+      "enabled": false,
+      "certificatePath": null,
+      "certificatePassword": null          // STOWDB_EXPLORER_TLS_CERTIFICATEPASSWORD
+    }
+  },
+
+  // ── Storage ──────────────────────────────────────────────────────────
+  "storage": {
+    "blockCacheMb": 256,                   // the block cache shared by every database
+    "writeBufferBudgetMb": 512,            // write-buffer memory shared by every open database
+    "maxOpenDatabases": 256,
+    "keyLockStripes": 256
+  },
+
+  // ── Query limits (published at /v2/_capabilities) ────────────────────
+  "query": {
+    "maxSortProbes": 10000,
+    "maxPredicateDepth": 8,
+    "maxPredicateFanout": 32,
+    "maxPredicateLeaves": 64,
+    "countBound": 10000,                   // _count stops here and answers "gte"
+    "shapeSample": 1000,                   // the newest documents _shape reads
+    "maxPageBytes": 10485760               // a page stops before the document that would take it past this
+  },
+
+  // ── Aggregate limits ─────────────────────────────────────────────────
+  "aggregates": {
+    "maxGroups": 1000,
+    "maxEntries": 250000
+  },
+
+  // ── Rate limiting ────────────────────────────────────────────────────
+  "rateLimit": {
+    "enabled": false,
+    "permitLimit": 1000,                   // requests per window, per caller
+    "queueLimit": 100,
+    "window": "00:00:01"
+  },
+
+  // ── Backup ───────────────────────────────────────────────────────────
+  "backup": {
+    "root": "../backups",                  // where backup sets are kept; never inside dataDir. Copy it off this disk
+    "rateLimitBytesPerSecond": null,       // null = no limit
+    "backgroundOperations": 2              // copy threads per database
+  }
+}

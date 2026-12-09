@@ -1,0 +1,66 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# NuGet and generated output: packages, release archives, test reports (artifacts/conformance/)
+packages/
+*.nupkg
+project.lock.json
+project.fragment.lock.json
+/artifacts/
+
+# IDE and editors
+.vs/
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+bld/
+[Ll]og/
+[Ll]ogs/
+
+# Test results
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Misc
+*.tmp
+*.bak
+*.log
+
+# Local data: load-harness scratch servers and logical archives
+.soak/
+*.stow
+
+# Credentials: never commit. A development server started with --dir inside the repository writes its token here,
+# and the server executable writes its first admin token beside its configuration file.
+.stow_admin_token
+admin.token
+
+# A server run from the repository (scripts/run.ps1 with config/stowdb.json) keeps its data and backups here.
+/data/
+/backups/
+.env
+.env.*
+
+# Agents' local instruction and working files are excluded on each machine, in .git/info/exclude (playbook § 10).

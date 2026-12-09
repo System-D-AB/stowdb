@@ -1,0 +1,17 @@
+[
+  "direction_sideways:invalid_parameter",
+  "duplicate_path_in_compound:invalid_parameter",
+  "field_path_absent:invalid_parameter",
+  "field_path_empty:invalid_parameter",
+  "fields_absent:invalid_parameter",
+  "fields_empty_array:invalid_parameter",
+  "ignoreCase_on_number:ignore_case_type",
+  "name_200_chars:name_reserved",
+  "name_absent:invalid_parameter",
+  "name_empty:invalid_parameter",
+  "name_reserved_prefix:name_reserved",
+  "two_array_fields:shape_refused",
+  "type_STRING_uppercase:invalid_parameter",
+  "type_banana:invalid_parameter",
+  "type_synonym_decimal:invalid_parameter"
+]

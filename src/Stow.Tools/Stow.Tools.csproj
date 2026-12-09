@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Specs 002 R7 and 006: `stowdb`, the operator's tools (V69). The executable is `stowdb`; the code is Stow.*.
+       It ships as its own archive of the same release (V69). A location comes from the command line, or from the
+       server's stowdb.json named by the config option or STOWDB_CONFIG, read with Stow.Hosting's loader (002 R7.2). It is a
+       composition root, like the server executable and the development host: it opens the engine itself to work
+       offline, and talks to a running server through Stow.Client. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>stowdb</AssemblyName>
+    <RootNamespace>Stow.Tools</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>Stow.Tools.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Stow.Engine\Stow.Engine.csproj" />
+    <ProjectReference Include="..\Stow.Hosting\Stow.Hosting.csproj" />
+    <ProjectReference Include="..\Stow.Storage.Crystal\Stow.Storage.Crystal.csproj" />
+    <ProjectReference Include="..\Stow.Client\Stow.Client.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Spec 002 R1: `stowdbs`, the StowDB server as an executable. It is a composition root, like the development
+       host: it opens the engine and hosts StowServerApp. What it adds is configuration loading, logs, service
+       lifetime and the verbs; it adds no database behaviour. The executable is `stowdbs`; the code is Stow.*. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>stowdbs</AssemblyName>
+    <RootNamespace>Stow.Server.Host</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+
+    <!-- Globalization-invariant: StowDB parses and compares with the invariant culture throughout, so it needs no
+         ICU. The self-contained Linux build then has no dependency to install on the target. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>Stow.Server.Host.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Stow.Hosting\Stow.Hosting.csproj" />
+    <ProjectReference Include="..\Stow.Server\Stow.Server.csproj" />
+    <ProjectReference Include="..\Stow.Storage.Crystal\Stow.Storage.Crystal.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Both lifetimes are registered and each does nothing off its platform (R1.8). -->
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Systemd" />
+    <!-- Rolling file logs in the distribution's logs folder: a server installed as a service has no console (R8.1). -->
+    <PackageReference Include="Serilog.Extensions.Hosting" />
+    <PackageReference Include="Serilog.Sinks.File" />
+    <PackageReference Include="Serilog.Sinks.Console" />
+  </ItemGroup>
+</Project>

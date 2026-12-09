@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Spec 002 A1: what the server executable (stowdbs) and the tools (stowdb) share: the server's options, the loader
+       of stowdb.json, the STOWDB_* overrides, the masked printer and the exit codes. It takes no ASP.NET Core, so the
+       tools read a server's configuration exactly as the server does without carrying a web host. -->
+  <PropertyGroup>
+    <RootNamespace>Stow.Hosting</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>Stow.Server.Host.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The options name the engine contract's own values: DurabilityMode and AggregateLimits. -->
+    <ProjectReference Include="..\Stow.Engine\Stow.Engine.csproj" />
+  </ItemGroup>
+</Project>

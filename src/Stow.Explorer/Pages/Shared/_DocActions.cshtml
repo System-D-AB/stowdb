@@ -1,0 +1,17 @@
+@model (Stow.Explorer.Pages.DocumentsModel M, string Id, long? Revision)
+@{
+    var (m, id, rev) = Model;
+    var need = m.CanWrite ? null : "Needs the writer role on " + m.Db;
+}
+<div class="RowActions">
+    <a href="@m.EditorHref("edit", id)" class="btn-icon" vx-get vx-target="#pane" aria-label="Edit" title="@(need ?? "Edit")" aria-disabled="@(!m.CanWrite)">@Octicons.Pencil(14)</a>
+    <button type="button" class="btn-icon" data-island="clipboard" data-copy-url="/documents?handler=Raw&db=@Uri.EscapeDataString(m.Db)&box=@Uri.EscapeDataString(m.Box)&id=@id" aria-label="Copy JSON" title="Copy JSON, as stored">@Octicons.Copy(14)</button>
+    <a href="@m.EditorHref("clone", id)" class="btn-icon" vx-get vx-target="#pane" aria-label="Clone" title="@(need ?? "Clone")" aria-disabled="@(!m.CanWrite)">@Octicons.Plus(14)</a>
+    <form method="post" asp-page="/Documents" asp-page-handler="Delete" vx-post vx-target="#pane" vx-confirm="Delete document …@ValueRenderer.ShortId(id)? This cannot be undone.">
+        <input type="hidden" name="db" value="@m.Db" />
+        <input type="hidden" name="box" value="@m.Box" />
+        <input type="hidden" name="id" value="@id" />
+        @if (rev is { } r) { <input type="hidden" name="revision" value="@r" /> }
+        <button type="submit" class="btn-icon btn-danger" aria-label="Delete" title="@(need ?? "Delete")" disabled="@(!m.CanWrite)">@Octicons.Trash(14)</button>
+    </form>
+</div>

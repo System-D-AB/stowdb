@@ -1,0 +1,9 @@
+@model ShellModel
+@* Spec 007-0 R6.6: the server and the connection, then only what the last response said. *@
+<span class="row"><span class="Dot @(Model.IsLocal ? "" : "Dot--remote")"></span>@(Model.IsLocal ? "Local server" : "Remote server") <span class="mono">@Model.ServerUrl</span></span>
+<span class="StatusBar-facts">
+    @foreach (var fact in Model.StatusFacts)
+    {
+        <span>@fact</span>
+    }
+</span>

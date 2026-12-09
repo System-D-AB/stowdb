@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- 229 Q2, engineering/tech/algebra.md § 6: the algebra's definition in code. It references only the algebra's
+       vocabulary. It must never reference Stow.Layout, Stow.Planning or Stow.Execution: an oracle
+       built on the thing under test agrees with it by construction, including where both are wrong.
+       Stow.Architecture.Tests enforces this. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\Stow.Algebra\Stow.Algebra.csproj" />
+  </ItemGroup>
+
+</Project>

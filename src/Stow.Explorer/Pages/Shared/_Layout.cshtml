@@ -1,0 +1,126 @@
+@inject ExplorerSession Session
+@{
+    var shell = ViewData["Shell"] as ShellModel;
+    var title = ViewData["Title"] as string ?? "StowDB Explorer";
+    var defaultSignals = System.Text.Json.JsonSerializer.Serialize(new
+    {
+        tabs = shell is null ? System.Array.Empty<object>() : new object[] { new { db = shell.Db, box = shell.Box, url = shell.Address } },
+        theme = "auto",
+        treeOpen = false,
+        confirmText = "",
+        draftDirty = false,
+        querying = false
+    });
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title · StowDB Explorer</title>
+    <vaxel-antiforgery />
+    <link rel="icon" type="image/svg+xml" href="~/img/logo/stowdb-mark-ink-16.svg" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="~/img/logo/stowdb-mark-white-16.svg" media="(prefers-color-scheme: dark)" />
+    <link rel="stylesheet" href="~/css/tokens.css" />
+    <link rel="stylesheet" href="~/css/base.css" />
+    <link rel="stylesheet" href="~/css/shell.css" />
+    <link rel="stylesheet" href="~/css/components.css" />
+</head>
+<body vx-persist="tabs theme" vx-signals-if-missing="@defaultSignals" vx-attr:data-theme="theme">
+<script src="~/js/theme.js"></script>
+@if (shell is null)
+{
+    @RenderBody()
+}
+else
+{
+    <div class="Shell" vx-class:tree-open="treeOpen">
+        <header class="AppHeader">
+            <button type="button" class="btn-icon TreeToggle" vx-on="click | set treeOpen = !treeOpen" aria-label="Show or hide the tree">@Octicons.Hamburger(16)</button>
+            <a href="@Addresses.Server" class="AppHeader-brand" vx-get vx-target="#pane">
+                <img class="stow-mark stow-mark--ink" src="~/img/logo/stowdb-mark-ink.svg" alt="" width="20" height="20" />
+                <img class="stow-mark stow-mark--white" src="~/img/logo/stowdb-mark-white.svg" alt="" width="20" height="20" />
+                <span>StowDB</span><span class="AppHeader-product">Explorer</span>
+            </a>
+            <nav class="Breadcrumb" aria-label="Breadcrumb">
+                @if (shell.Db is null)
+                {
+                    <span aria-current="page">@shell.ServerUrl</span>
+                }
+                else
+                {
+                    <a href="@Addresses.Server" vx-get vx-target="#pane">@shell.ServerUrl</a><span>/</span>
+                    @if (shell.Box is null)
+                    {
+                        <span aria-current="page">@shell.Db</span>
+                    }
+                    else
+                    {
+                        <a href="@Addresses.Db(shell.Db)" vx-get vx-target="#pane">@shell.Db</a><span>/</span><span aria-current="page">@shell.Box</span>
+                    }
+                }
+            </nav>
+            <div class="grow"></div>
+            @* Ctrl K opens the palette and / focuses the tree filter when nothing is being typed: chains, not script (Vaxel 2.0 S7). *@
+            <button type="button" class="btn btn-sm Jump" vx-on="click | showModal #palette; keydown window | key k | filter ctrlKey || metaKey | prevent | showModal #palette; keydown window | key / | filter !typing | prevent | focus #tree-filter">
+                @Octicons.Search(14)<span class="Jump-label">Jump to a database, box or view</span><span class="Kbd">Ctrl K</span>
+            </button>
+            <form method="post" action="/shell?handler=Theme" vx-post vx-target="#notices">
+                <input type="hidden" name="url" value="@shell.Address" />
+                <button type="submit" class="btn-icon" aria-label="Switch theme" title="Switch theme">@Octicons.Eye(16)</button>
+            </form>
+            <button type="button" class="btn btn-sm btn-invisible" popovertarget="account-menu" aria-label="Account menu">
+                <span class="Avatar">@(shell.Who?.PrincipalId is { Length: > 0 } p ? p[..1] : "?")</span>
+                <span>@shell.Who?.PrincipalId</span>
+                <span class="Label">@shell.Who?.Role</span>
+                @Octicons.ChevronDown(12)
+            </button>
+            <div id="account-menu" class="Menu" popover data-island="menu-keys">
+                <a href="@Addresses.Principals" vx-get vx-target="#pane">Principals</a>
+                <a href="@Addresses.Operations" vx-get vx-target="#pane">Operations</a>
+                <div class="Menu-sep"></div>
+                <form method="post" action="/signout"><button type="submit" class="is-danger">Sign out</button></form>
+            </div>
+        </header>
+
+        <aside id="@Regions.Tree" class="Tree" vx-region aria-label="Navigation">
+            <partial name="_Tree" model="shell.Tree" />
+        </aside>
+
+        <div class="Main">
+            <nav id="@Regions.Tabs" class="TabStrip" vx-region aria-label="Open tabs">
+                <partial name="_TabStrip" model="shell.Tabs" />
+            </nav>
+            <form id="tabs-sync" method="get" action="/shell" vx-get vx-target="#tabs" vx-on="load | filter tabs.length > 1" hidden>
+                <input type="hidden" name="handler" value="Tabs" />
+                <input type="hidden" name="url" value="@shell.Address" />
+            </form>
+            <main id="@Regions.Pane" class="Pane" vx-region>
+                @RenderBody()
+            </main>
+        </div>
+
+        <div id="@Regions.Notices" class="Notices" vx-region aria-live="polite">
+            <partial name="_Notices" model='(ViewData["Notices"] as System.Collections.Generic.List<Notice>) ?? new System.Collections.Generic.List<Notice>()' />
+        </div>
+
+        <footer id="@Regions.Status" class="StatusBar" vx-region>
+            <partial name="_Status" model="shell" />
+        </footer>
+    </div>
+
+    <dialog id="palette" class="Dialog Palette" aria-label="Jump to">
+        <form method="get" action="/shell" vx-get vx-target="#palette-results" vx-on="input | debounce 100 | distinct" class="Dialog-body">
+            <input type="hidden" name="handler" value="Jump" />
+            <input type="search" name="q" class="form-control input-block" placeholder="Type a database, box or view, then Enter" aria-label="Jump to" autocomplete="off" />
+        </form>
+        <div id="palette-results" class="Palette-results" vx-region>
+            <partial name="_JumpResults" model="shell.Tree" />
+        </div>
+        <div class="Dialog-foot"><button type="button" class="btn btn-sm" vx-on="click | close">Close</button></div>
+    </dialog>
+}
+<script src="~/_vaxel/vaxel.js" defer></script>
+<script src="~/js/islands.js" defer></script>
+</body>
+</html>

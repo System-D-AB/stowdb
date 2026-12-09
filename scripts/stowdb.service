@@ -1,0 +1,28 @@
+# Origin: Highway, scripts/highway.service (spec 002 design § 7).
+[Unit]
+Description=StowDB document database server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# The host integrates with systemd (sd_notify), so Type=notify gives an accurate "started" state and lets
+# `systemctl start` block until the server is serving.
+Type=notify
+WorkingDirectory=__ROOT__
+ExecStart=__ROOT__/bin/stowdbs --config __ROOT__/config/stowdb.json
+# `systemctl stop` sends SIGTERM and the host shuts down gracefully: requests drain, the store syncs and closes.
+TimeoutStopSec=40
+Restart=on-failure
+RestartSec=2
+# Secrets belong in an environment file, never in this unit or in stowdb.json.
+# Create config/stowdb.env (mode 0600) with, for example,
+#     STOWDB_API_TLS_CERTIFICATEPASSWORD=...
+# and uncomment:
+# EnvironmentFile=__ROOT__/config/stowdb.env
+
+# Hardening (adjust to taste):
+NoNewPrivileges=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

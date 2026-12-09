@@ -1,0 +1,2 @@
+422
+{"code":"index_required","message":"Query on field \u0027undeclared\u0027 is unindexed. Query on unindexed field \u0027undeclared\u0027 is refused (V30). Declare an index on \u0027undeclared\u0027 to query.","field":"undeclared","remedy":"Query on unindexed field \u0027undeclared\u0027 is refused (V30). Declare an index on \u0027undeclared\u0027 to query."}

@@ -1,0 +1,2 @@
+422
+{"code":"wrong_direction","message":"Sort on field \u0027total\u0027 (Descending) is not served by available index direction. Index \u0027ix_total\u0027 on \u0027total\u0027 is declared Ascending. Declare index with SortDirection.Descending to sort (V33.1).","field":"total","remedy":"Index \u0027ix_total\u0027 on \u0027total\u0027 is declared Ascending. Declare index with SortDirection.Descending to sort (V33.1)."}

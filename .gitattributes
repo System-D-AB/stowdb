@@ -1,0 +1,20 @@
+# Line endings are the repository's, not each machine's: text is stored with LF, and checked out as the platform
+# expects, except where the file's reader needs one form.
+* text=auto
+
+# Read by bash and systemd on Linux: LF everywhere, also in a Windows checkout.
+*.sh      text eol=lf
+*.service text eol=lf
+
+# Read by cmd.exe: CRLF.
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+
+# Binary.
+*.png  binary
+*.ico  binary
+*.zip  binary
+*.pfx  binary
+
+# Git hooks are run by sh: LF everywhere.
+scripts/git-hooks/* text eol=lf

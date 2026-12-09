@@ -1,0 +1,50 @@
+@page
+@model Stow.Explorer.Pages.ConnectModel
+@{
+    ViewData["Title"] = "Connect";
+}
+<div class="Connect">
+    <div class="Connect-card">
+        <div class="Connect-brand">
+            <img class="stow-mark" src="~/img/logo/stowdb-mark-ink.svg" alt="StowDB" width="48" height="48" />
+            <h1>Sign in to StowDB</h1>
+            <p class="muted small">The Explorer is a client of the server's public API: it can do what your role can.</p>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="Flash Flash--danger mb-4" role="alert">
+                <div>
+                    <strong>Not connected</strong>
+                    <p class="small">@Model.ErrorMessage</p>
+                    @if (!string.IsNullOrEmpty(Model.Remedy))
+                    {
+                        <p class="small muted">@Model.Remedy</p>
+                    }
+                </div>
+            </div>
+        }
+        @if (Model.PrefilledFromDevHandoff)
+        {
+            <div class="Flash Flash--success mb-4 small"><div><strong>Local development server found.</strong> Its address and token are filled in.</div></div>
+        }
+
+        <form method="post" class="Card pane-pad stack-4">
+            @Html.AntiForgeryToken()
+            <label class="Field">
+                <span class="Field-label">Server address</span>
+                <input type="text" name="ServerUrl" class="form-control input-block mono" value="@Model.ServerUrl" placeholder="http://127.0.0.1:5000" required />
+            </label>
+            <label class="Field">
+                <span class="Field-label">Bearer token <span class="muted small">option A</span></span>
+                <input type="password" name="DirectToken" class="form-control input-block mono" value="@Model.DirectToken" placeholder="stow_…" autocomplete="off" />
+            </label>
+            <fieldset class="stack">
+                <legend class="Field-label">Credential id and secret <span class="muted small">option B</span></legend>
+                <input type="text" name="CredentialId" class="form-control input-block" value="@Model.CredentialId" placeholder="credential id" aria-label="Credential id" />
+                <input type="password" name="Secret" class="form-control input-block" value="@Model.Secret" placeholder="secret" aria-label="Secret" autocomplete="off" />
+            </fieldset>
+            <button type="submit" class="btn btn-primary btn-block">Connect</button>
+        </form>
+    </div>
+</div>

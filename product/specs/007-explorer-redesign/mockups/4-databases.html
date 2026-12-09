@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup 4 · Databases and guarded drop</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<div class="shell">
+<header class="hdr">
+  <a href="#" class="brand"><span>StowDB</span><span class="l">Explorer</span></a>
+  <nav class="crumb" aria-label="Breadcrumb"><b>127.0.0.1:5500</b></nav>
+  <div class="grow"></div>
+  <span style="display:inline-flex;align-items:center;gap:8px"><span class="avatar">a</span>admin<span class="label">admin on *</span></span>
+</header>
+
+<div class="body">
+  <aside class="tree" aria-label="Navigation">
+    <a href="#" class="tnode srv sel"><span class="grow">127.0.0.1:5500</span><span class="dot"></span></a>
+    <a href="#" class="tnode">default</a>
+    <a href="1-documents.html" class="tnode"><span class="grow">shop</span><span class="counter">4</span></a>
+    <div class="sep"></div>
+    <a href="#" class="tnode">Principals</a>
+    <a href="#" class="tnode">Operations</a>
+  </aside>
+
+  <main class="pane">
+    <nav class="tabstrip" aria-label="Open tabs">
+      <a href="#" class="tab on" aria-current="page"><span>127.0.0.1:5500</span><button type="button" class="ibtn" aria-label="Close tab">×</button></a>
+      <a href="1-documents.html" class="tab"><span><span class="db">shop ›</span> customers</span><button type="button" class="ibtn" aria-label="Close tab">×</button></a>
+    </nav>
+    <div class="head">
+      <div class="title"><h1>127.0.0.1:5500</h1><span class="label">local</span></div>
+      <nav class="tabs" aria-label="Server views"><a href="#" class="on">Databases <span class="counter">2</span></a><a href="#">Principals</a><a href="#">Operations</a></nav>
+    </div>
+    <div class="toolbar" style="padding-top:16px">
+      <input type="search" class="sel-in lg" placeholder="Filter databases" aria-label="Filter databases" style="width:280px">
+      <div class="grow"></div>
+      <button type="button" class="btn btn-sm btn-primary">+ New database</button>
+    </div>
+    <div class="card" style="overflow:visible">
+      <div class="row"><span class="muted">🗄</span><div class="grow" style="min-width:0"><a href="#" style="font-weight:600">default</a><div class="hint">[box count] boxes</div></div><button type="button" class="btn btn-sm">Open</button><button type="button" class="btn btn-sm btn-danger">Drop…</button></div>
+      <div class="row"><span class="muted">🗄</span><div class="grow" style="min-width:0"><a href="1-documents.html" style="font-weight:600">shop</a><div class="hint">4 boxes · <span class="mono">customers</span>, <span class="mono">orders</span>, <span class="mono">products</span>, <span class="mono">reviews</span></div></div><button type="button" class="btn btn-sm">Open</button><button type="button" class="btn btn-sm btn-danger">Drop…</button></div>
+    </div>
+    <p class="hint" style="margin:8px 24px">Signed in as a reader? Create and Drop stay visible but disabled, with a tooltip naming the role they need.</p>
+  </main>
+</div>
+<footer class="ftr"><span><span class="dot"></span> Local server 127.0.0.1:5500</span><span>Durability: buffered</span></footer>
+
+<div class="overlay">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="drop-title">
+    <div class="dialog-h"><h2 id="drop-title">Drop database shop?</h2><button type="button" class="ibtn" aria-label="Close">×</button></div>
+    <div class="dialog-b">
+      <div class="warn">This deletes 4 boxes and every document and index in them. It cannot be undone.</div>
+      <label><span style="display:block;margin-bottom:6px">Type <strong class="mono" style="font-size:14px">shop</strong> to confirm</span><input class="sel-in lg mono" value="sho" style="width:100%"></label>
+    </div>
+    <div class="dialog-f"><button type="button" class="btn btn-sm">Cancel</button><button type="button" class="btn btn-sm btn-danger-solid" disabled>Drop database</button></div>
+  </div>
+</div>
+</div>
+</body>
+</html>

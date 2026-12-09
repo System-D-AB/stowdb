@@ -1,0 +1,16 @@
+@model TreeModel
+@* The command palette's results (R6.7): server-filtered, every entry a link. *@
+<a href="@Addresses.Server" vx-get vx-target="#pane"><span>@Octicons.Home(14) Server</span><span class="Label">server</span></a>
+@foreach (var db in Model.Databases)
+{
+    <a href="@Addresses.Db(db.Name)" vx-get vx-target="#pane"><span>@Octicons.Database(14) @db.Name</span><span class="Label">database</span></a>
+    @if (db.Boxes is { } boxes)
+    {
+        foreach (var box in boxes)
+        {
+            <a href="@Addresses.Documents(db.Name, box.Name)" vx-get vx-target="#pane"><span>@Octicons.Table(14) @db.Name › @box.Name</span><span class="Label">box</span></a>
+        }
+    }
+}
+<a href="@Addresses.Principals" vx-get vx-target="#pane"><span>@Octicons.Key(14) Principals</span><span class="Label">server</span></a>
+<a href="@Addresses.Operations" vx-get vx-target="#pane"><span>@Octicons.Pulse(14) Operations</span><span class="Label">server</span></a>

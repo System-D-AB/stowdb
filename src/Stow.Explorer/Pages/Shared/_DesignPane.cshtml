@@ -1,0 +1,124 @@
+@model Stow.Explorer.Pages.DesignModel
+@* The gallery (spec 007-0 R5). Each section: the component in its states, and the Razor that produces it. *@
+<div class="PaneHeader">
+    <div class="PaneTitle"><h1>Design gallery</h1><span class="Label">development only</span></div>
+    <nav class="UnderlineNav" aria-label="Gallery"><a href="#actions">Actions</a><a href="#forms">Forms</a><a href="#data">Data</a><a href="#feedback">Feedback</a><a href="#overlays">Overlays</a><a href="#navigation">Navigation</a><a href="#hostile">Hostile fixture</a></nav>
+</div>
+<div class="Gallery">
+    <section id="actions">
+        <h2>Actions · Button, IconButton, BtnGroup, ActionMenu, RoleGate</h2>
+        <div class="Example">
+            <button type="button" class="btn">Default</button>
+            <button type="button" class="btn btn-primary">Primary</button>
+            <button type="button" class="btn btn-danger">Danger</button>
+            <button type="button" class="btn btn-danger-solid">Danger solid</button>
+            <button type="button" class="btn btn-invisible">Invisible</button>
+            <button type="button" class="btn btn-dashed">+ Dashed</button>
+            <button type="button" class="btn btn-sm">Small</button>
+            <button type="button" class="btn" disabled title="Needs the owner role on shop">Disabled with reason</button>
+            <button type="button" class="btn btn-sm"><span class="Spinner"></span> Loading</button>
+        </div>
+        <div class="Example">
+            <button type="button" class="btn-icon" aria-label="Edit" title="Edit">@Octicons.Pencil(16)</button>
+            <button type="button" class="btn-icon" aria-label="Copy" title="Copy">@Octicons.Copy(16)</button>
+            <button type="button" class="btn-icon btn-danger" aria-label="Delete" title="Delete">@Octicons.Trash(16)</button>
+            <button type="button" class="btn-icon" aria-label="Disabled" disabled>@Octicons.Gear(16)</button>
+            <nav class="BtnGroup" aria-label="View"><a href="#" aria-current="page">Table</a><a href="#">List</a><a href="#">JSON</a></nav>
+            <button type="button" class="btn btn-sm" popovertarget="gallery-menu">Action menu ▾</button>
+            <div id="gallery-menu" class="Menu" popover data-island="menu-keys"><a href="#">Open in new tab<span class="Menu-kbd">Ctrl+click</span></a><a href="#">Open here</a><div class="Menu-sep"></div><a href="#" class="is-danger">Drop…</a></div>
+        </div>
+        <pre>&lt;button class="btn btn-primary"&gt;Primary&lt;/button&gt;
+&lt;button class="btn-icon" aria-label="Edit"&gt;@@Octicons.Pencil(16)&lt;/button&gt;
+&lt;button class="btn btn-sm" popovertarget="menu-1"&gt;Action menu&lt;/button&gt; &lt;div id="menu-1" class="Menu" popover data-island="menu-keys"&gt;…&lt;/div&gt;</pre>
+    </section>
+
+    <section id="forms">
+        <h2>Forms · Field, inputs, Check, Radio, TypedValueInput, JsonEditor</h2>
+        <div class="Example">
+            <label class="Field"><span class="Field-label">Text</span><input type="text" class="form-control" value="customers" /><span class="Field-hint">A hint under the field.</span></label>
+            <label class="Field"><span class="Field-label">Invalid</span><input type="text" class="form-control is-invalid" value="not valid" /><span class="Field-error">The server's refusal, as sent.</span></label>
+            <label class="Field"><span class="Field-label">Select</span><select class="form-select"><option>equality</option><option>range</option></select></label>
+            <label class="Field"><span class="Field-label">Number</span><input type="number" step="any" class="form-control mono" placeholder="a number" /></label>
+            <label class="Field"><span class="Field-label">Timestamp</span><input type="text" class="form-control mono" placeholder="2026-01-01T00:00:00Z" /></label>
+            <label class="Field"><span class="Field-label">Search</span><input type="search" class="form-control input-sm" placeholder="Filter…" /></label>
+        </div>
+        <div class="Example">
+            <label class="Check"><input type="checkbox" checked /><span><strong>Unique</strong><span class="Field-hint">No two documents may hold the same value.</span></span></label>
+            <label class="Radio"><input type="radio" name="g-kind" checked /><span><strong>Equality</strong><span class="Field-hint">eq, in, exists</span></span></label>
+            <label class="Radio"><input type="radio" name="g-kind" /><span><strong>Range</strong><span class="Field-hint">adds gt, gte, lt, lte, prefix</span></span></label>
+        </div>
+        <div class="Example">
+            <label class="Field w-full"><span class="Field-label">Document JSON</span><textarea class="form-control input-block mono" rows="4">{ "name": "Grace Hopper", "tier": "Silver" }</textarea><span class="Field-hint">Saved with <span class="mono">If-Match: 3</span>.</span></label>
+        </div>
+        <pre>&lt;label class="Field"&gt;&lt;span class="Field-label"&gt;Text&lt;/span&gt;&lt;input class="form-control"&gt;&lt;span class="Field-hint"&gt;…&lt;/span&gt;&lt;/label&gt;</pre>
+    </section>
+
+    <section id="data">
+        <h2>Data · Table, KeyValue, JsonTree, DocCard, Id, Label, Counter, Chip, StateBadge, Progress, Bar</h2>
+        <div class="Example">
+            <span class="Label">Basic</span><span class="Label Label--accent">unique</span><span class="Label Label--success">Ready</span><span class="Label Label--attention">Building</span><span class="Label Label--danger">refused</span><span class="Label Label--done">object</span>
+            <span class="Counter">4</span><span class="Chip">home.city <span class="muted">string</span></span>
+            <span class="Id" title="019b76daa800769e96f0adbf3a6fb74d">…adbf3a6fb74d<button type="button" class="btn-icon" data-island="clipboard" data-copy-text="019b76daa800769e96f0adbf3a6fb74d" aria-label="Copy id">@Octicons.Copy(12)</button></span>
+            <span class="Label Label--attention">Building 64%</span><span class="Progress"><i class="w-64"></i></span>
+            <div class="Bar-row w-full"><div class="Bar"><i class="bar-73"></i><i class="is-null bar-27"></i></div><span class="Bar-pct">100%</span></div>
+        </div>
+        <div class="Card Card-scroll mb-4">
+            <table class="Table"><thead><tr><th>id</th><th>name</th><th>tier</th><th>phone</th><th><span class="vh">Actions</span></th></tr></thead>
+            <tbody>
+                <tr><td><span class="Id">…adbf3a6fb74d</span></td><td><span class="cell-value-string">Grace Hopper</span></td><td><span class="Label">Silver</span></td><td><span class="cell-value-string">+1-555-2369</span></td><td><div class="RowActions"><button class="btn-icon" aria-label="Edit">@Octicons.Pencil(14)</button><button class="btn-icon btn-danger" aria-label="Delete">@Octicons.Trash(14)</button></div></td></tr>
+                <tr><td><span class="Id">…b3c707dbaef2</span></td><td><span class="cell-value-string">Radia Knuth</span></td><td><span class="Label">Basic</span></td><td>@ValueRenderer.Null()</td><td></td></tr>
+                <tr><td><span class="Id">…2722fbb9e4fe</span></td><td><span class="cell-value-number">42</span></td><td><span class="cell-value-bool">true</span></td><td>@ValueRenderer.Absent()</td><td></td></tr>
+            </tbody></table>
+        </div>
+        <div class="Example">
+            <dl class="KeyValue"><dt>Protocol</dt><dd>v2</dd><dt>Storage format</dt><dd>1</dd></dl>
+            <article class="DocCard grow"><div class="DocCard-head"><span class="Id">019b76daa800769e96f0adbf3a6fb74d</span><span class="Label mono">rev 1</span></div><div class="DocCard-body">@JsonTreeRenderer.RenderDocument(Model.Hostile, 2)</div></article>
+        </div>
+        <pre>@@JsonTreeRenderer.RenderDocument(document, openDepth: 2)   &lt;span class="Label Label--success"&gt;Ready&lt;/span&gt;   &lt;span class="Counter"&gt;4&lt;/span&gt;</pre>
+    </section>
+
+    <section id="feedback">
+        <h2>Feedback · Notice, Refusal, Flash, Blankslate, Spinner, Skeleton</h2>
+        <div class="Example stack w-full">
+            <partial name="_Notices" model='new System.Collections.Generic.List<Notice> { Notice.Info("Theme: dark"), Notice.Success("Document saved"), Notice.Attention("20 tabs open", "The oldest was replaced."), Notice.Refusal(new ErrorEnvelope { Code = "index_required", Message = "No index answers tier eq.", Remedy = "Declare an equality index on tier." }, 409, "The query", "/indexes?db=shop&box=customers", "Indexes"), Notice.Refusal(null, 0, "The query") }' />
+        </div>
+        <div class="Example">
+            <div class="Flash Flash--danger"><div><strong>Not connected</strong><p class="small">The server answered 401.</p></div></div>
+            <div class="Flash Flash--success"><div>Local development server found.</div></div>
+            <span class="Spinner"></span><span class="Skeleton" data-w="120"></span>
+        </div>
+        <div class="Card"><partial name="_Blankslate" model='new Blankslate("No documents", "Nothing matches this query.", "#", "Insert document")' /></div>
+        <pre>Notices.Add(Notice.Refusal(res.Error, res.StatusCode, "The query", Addresses.Indexes(db, box), "Indexes"));</pre>
+    </section>
+
+    <section id="overlays">
+        <h2>Overlays · Dialog, GuardedDelete, SidePanel, Popover</h2>
+        <div class="Example">
+            <button type="button" class="btn btn-sm btn-danger" vx-on="click | set confirmText = ''; click | showModal #gallery-drop">Drop…</button>
+            <partial name="_GuardedDelete" model='new GuardedDelete("gallery-drop", "Drop database shop?", "This deletes 4 boxes and every document and index in them. It cannot be undone.", "shop", "#", "Drop database", new[] { ("name", "shop") })' />
+            <span class="muted small">The side panel is the create-index form at <a href="/indexes?db=shop&box=customers&create=true">/indexes?…&create=true</a>; the dialog opens via <span class="mono">vx-on="click | set confirmText = ''; click | showModal #gallery-drop"</span> and enables its button via <span class="mono">vx-bind="confirmText"</span> + <span class="mono">vx-attr:disabled="confirmText != dataset.match"</span>.</span>
+        </div>
+        <pre>&lt;partial name="_GuardedDelete" model='new GuardedDelete(id, title, consequence, name, action, label, hidden)' /&gt;
+&lt;input type="search" name="filter" vx-on="input | debounce 150 | distinct" /&gt;</pre>
+    </section>
+
+    <section id="navigation">
+        <h2>Navigation · UnderlineNav, Pagination, WirePath, Disclosure</h2>
+        <div class="Example">
+            <nav class="UnderlineNav" aria-label="Example"><a href="#" aria-current="page">Documents</a><a href="#">Schema</a><a href="#">Indexes <span class="Counter">3</span></a></nav>
+            <nav class="Pagination" aria-label="Page"><span>First</span><a href="#">Next ›</a></nav>
+        </div>
+        <div class="Example w-full">
+            <partial name="_WirePath" model='new WirePath("POST", "/v2/dbs/shop/boxes/customers/_query", "{\"where\":{\"field\":\"tier\",\"operator\":\"eq\",\"value\":\"Gold\"},\"take\":25}", "curl …", Standalone: true)' />
+        </div>
+        <details class="Card pane-pad"><summary>Disclosure</summary><p class="muted small">Native details; no script.</p></details>
+    </section>
+
+    <section id="hostile">
+        <h2>Hostile fixture · rendered through every data component</h2>
+        <p class="muted small mb-4">Values hold quotes, <span class="mono">&lt;/script&gt;</span>, <span class="mono">&lt;img onerror&gt;</span>, a <span class="mono">&lt;/template&gt;</span> breakout and a 220-character string; a field name holds markup. Everything below must read as text and nothing may run.</p>
+        <div class="Card Card-scroll mb-4"><table class="Table"><thead><tr>@foreach (var p in Model.Hostile.EnumerateObject()) { <th>@p.Name</th> }</tr></thead><tbody><tr>@foreach (var p in Model.Hostile.EnumerateObject()) { <td>@ValueRenderer.Render(p.Value)</td> }</tr></tbody></table></div>
+        <dl class="KeyValue mb-4">@foreach (var p in Model.Hostile.EnumerateObject()) { <dt class="mono">@p.Name</dt><dd>@ValueRenderer.Render(p.Value)</dd> }</dl>
+        <div class="Card pane-pad">@JsonTreeRenderer.RenderDocument(Model.Hostile, 3)</div>
+    </section>
+</div>

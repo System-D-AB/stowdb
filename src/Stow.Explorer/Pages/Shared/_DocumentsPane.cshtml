@@ -1,0 +1,177 @@
+@model Stow.Explorer.Pages.DocumentsModel
+@{
+    var m = Model;
+    var curl = WirePath.CurlFor(m.ServerUrl, m.WireMethod, m.WirePathShown, m.Dispatched.Length > 0 ? m.Dispatched : null);
+    var items = m.Result?.Items ?? new List<System.Text.Json.JsonElement>();
+}
+<partial name="_BoxHeader" model='new BoxHeader(m.Db, m.Box, m.IdType, "documents", m.Address(m.After), m.Indexes.Count)' />
+
+<div class="Split">
+<div class="Split-main">
+    <section aria-label="Query" class="pane-pad">
+        <div class="QueryBox">
+            @* While the query is in flight the `querying` signal is true (vx-indicator, Vaxel 2.0.0-rc4 B6): Run disables and the results dim through it. *@
+            <form method="get" action="/documents" id="query-form" class="QueryRow" vx-get vx-target="#pane" vx-indicator="querying">
+                <input type="hidden" name="db" value="@m.Db" />
+                <input type="hidden" name="box" value="@m.Box" />
+                <input type="hidden" name="v" value="@m.V" />
+                <span class="QueryRow-key">Where</span>
+                @* The query line (spec 016 R1): text `where` as written, or a JSON object when it begins with `{`. The server parses it. *@
+                <input type="text" name="where" value="@m.Where" class="form-control input-sm mono grow" placeholder="status eq paid and total gte 100  (empty: every document)" aria-label="Where" autocomplete="off" spellcheck="false" />
+                <label>Sort
+                    <select name="sort" class="form-select input-sm mono" aria-label="Sort">
+                        @foreach (var (field, dir) in m.SortChoices().Distinct())
+                        {
+                            <option value="@field" selected="@(field == (m.Sort ?? "id"))">@field @dir</option>
+                        }
+                    </select>
+                </label>
+                <label>Take
+                    <select name="take" class="form-select input-sm" aria-label="Take">
+                        @foreach (var n in new[] { 10, 25, 50, 100 }) { <option value="@n" selected="@(n == m.Take)">@n</option> }
+                    </select>
+                </label>
+                <label><input type="checkbox" name="count" value="true" checked="@m.Count" /> Count</label>
+                <button type="submit" id="query-run" class="btn btn-sm btn-primary" vx-attr:disabled="querying">▶ Run</button>
+            </form>
+            <partial name="_WirePath" model='new WirePath(m.WireMethod, m.WirePathShown, m.Dispatched.Length > 0 ? m.Dispatched : null, curl, EditFormId: "query-form", Open: m.RawEdited)' />
+        </div>
+        <p class="Field-hint">
+            Write a filter as <span class="mono">field operator value</span>, joined with <span class="mono">and</span>, <span class="mono">or</span> and parentheses.
+            Operators: <span class="mono">eq gt gte lt lte prefix contains exists in</span>. Quote values with spaces.
+            Fields are <span class="mono">id</span> and each index's leading field:
+            <span class="mono">@(string.Join(", ", (m.Queryable?.Fields ?? new List<QueryableFieldDto>()).Select(f => f.Name)))</span>.
+            <a href="@Addresses.Indexes(m.Db, m.Box)" vx-get vx-target="#pane">Index another field</a>
+            @if (m.Explain is { } plan)
+            {
+                <span>· Plan: <span class="mono">@plan.Index</span> @plan.Strategy@(plan.Covered ? ", covered" : "")</span>
+            }
+        </p>
+    </section>
+
+    <div class="Toolbar">
+        <a href="@m.EditorHref("new", null)" class="btn btn-sm @(m.CanWrite ? "" : "")" vx-get vx-target="#pane" aria-disabled="@(!m.CanWrite)" title="@(m.CanWrite ? null : "Needs the writer role on " + m.Db)">@Octicons.Plus(14) Insert document</a>
+        <div class="grow"></div>
+        <span class="small muted">
+            @if (m.Result is { } r) { <text>@items.Count shown · @(string.IsNullOrEmpty(r.Next) ? "last page" : "more follow")</text> }
+            @if (m.Counted is { } c) { <text> · count @(c.Relation == "gte" ? "≥ " : "")@c.Count.ToString("N0")</text> }
+        </span>
+        <nav class="Pagination" aria-label="Page">
+            @if (m.After is null) { <span>First</span> } else { <a href="@m.FirstHref" vx-get vx-target="#pane">First</a> }
+            @if (m.NextHref.Length > 0) { <a href="@m.NextHref" vx-get vx-target="#pane">Next ›</a> } else { <span>Next ›</span> }
+        </nav>
+        <nav class="BtnGroup" aria-label="View">
+            <a href="@m.ViewHref("list")" vx-get vx-target="#pane" aria-current="@(m.V == "list" ? "page" : null)">List</a>
+            <a href="@m.ViewHref("table")" vx-get vx-target="#pane" aria-current="@(m.V == "table" ? "page" : null)">Table</a>
+            <a href="@m.ViewHref("json")" vx-get vx-target="#pane" aria-current="@(m.V == "json" ? "page" : null)">JSON</a>
+        </nav>
+    </div>
+
+    @if (items.Count == 0)
+    {
+        <div class="Card" id="results" vx-class:is-loading="querying"><partial name="_Blankslate" model='new Blankslate("No documents", m.Dispatched.Length > 0 ? "Nothing matches this query." : $"{m.Box} is empty.", m.CanWrite ? m.EditorHref("new", null) : null, "Insert document")' /></div>
+    }
+    else if (m.V == "table")
+    {
+        <div class="Card Card-scroll" id="results" vx-class:is-loading="querying">
+            <table class="Table">
+                <thead><tr>@foreach (var col in m.Columns) { <th>@col</th> }<th><span class="vh">Actions</span></th></tr></thead>
+                <tbody>
+                @for (var i = 0; i < items.Count; i++)
+                {
+                    var item = items[i];
+                    var id = ValueRenderer.CanonicalId(DocumentIdentity.Of(item));
+                    <tr>
+                        @foreach (var col in m.Columns)
+                        {
+                            if (col == "id")
+                            {
+                                <td><span class="Id" title="@id">@ValueRenderer.ShortId(id)<button type="button" class="btn-icon" data-island="clipboard" data-copy-text="@id" aria-label="Copy id">@Octicons.Copy(12)</button></span></td>
+                            }
+                            else if (item.ValueKind == System.Text.Json.JsonValueKind.Object && item.TryGetProperty(col, out var val))
+                            {
+                                <td>@ValueRenderer.Render(val)</td>
+                            }
+                            else
+                            {
+                                <td>@ValueRenderer.Absent()</td>
+                            }
+                        }
+                        <td><partial name="_DocActions" model='(m, id, m.Result!.RevisionOf(i))' /></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="pane-pad" id="results" vx-class:is-loading="querying">
+        @for (var i = 0; i < items.Count; i++)
+        {
+            var item = items[i];
+            var id = ValueRenderer.CanonicalId(DocumentIdentity.Of(item));
+            <article class="DocCard">
+                <div class="DocCard-head">
+                    <span class="Id" title="@id">@id<button type="button" class="btn-icon" data-island="clipboard" data-copy-text="@id" aria-label="Copy id">@Octicons.Copy(12)</button></span>
+                    <span class="Label mono">rev @m.Result!.RevisionOf(i)</span>
+                    <partial name="_DocActions" model='(m, id, m.Result!.RevisionOf(i))' />
+                </div>
+                <div class="DocCard-body">
+                    @if (m.V == "json")
+                    {
+                        @JsonTreeRenderer.RenderDocument(item, openDepth: 2)
+                    }
+                    else
+                    {
+                        <dl class="KeyValue">
+                        @foreach (var prop in item.EnumerateObject())
+                        {
+                            <dt class="mono">@prop.Name</dt><dd>@ValueRenderer.Render(prop.Value)</dd>
+                        }
+                        </dl>
+                    }
+                </div>
+            </article>
+        }
+        </div>
+    }
+</div>
+
+@if (m.EditorOpen is { } ed)
+{
+    <aside class="SidePanel" aria-label="@ed.Title">
+        <form method="post" asp-page="/Documents" asp-page-handler="Save" vx-post vx-target="#pane" vx-indicator="#doc-save" vx-disable="#doc-save">
+            <div class="SidePanel-head">
+                <div class="grow"><h2>@ed.Title</h2><div class="mono muted">@m.Db / @m.Box</div></div>
+                <a href="@m.Address(m.After, keepEditor: false)" class="btn-icon" vx-get vx-target="#pane" aria-label="Close editor">@Octicons.X(16)</a>
+            </div>
+            <div class="SidePanel-body">
+                <input type="hidden" name="db" value="@m.Db" />
+                <input type="hidden" name="box" value="@m.Box" />
+                @if (ed.Id is not null) { <input type="hidden" name="id" value="@ed.Id" /> }
+                @if (ed.Revision is { } rev) { <input type="hidden" name="revision" value="@rev" /> }
+                @if (ed.Error is not null) { <div class="Flash Flash--danger small">@ed.Error</div> }
+                <label class="Field">
+                    <span class="Field-label">Document JSON</span>
+                    @* The first keystroke marks the tab with an unsent draft (007-0 D3); the next pane without an editor clears it. *@
+                    <textarea name="body" class="form-control input-block mono @(ed.Error is null ? "" : "is-invalid")" rows="18" spellcheck="false" vx-on="input | once | set draftDirty = true">@ed.Body</textarea>
+                    @if (ed.Id is not null) { <span class="Field-hint">Saved with <span class="mono">If-Match: @ed.Revision</span>; a change since then is refused, never overwritten.</span> }
+                </label>
+                @if (ed.Stored is not null)
+                {
+                    <details open class="Card">
+                        <summary class="pane-pad small">Stored now (revision @ed.Revision)</summary>
+                        <pre class="mono pane-pad">@ed.Stored</pre>
+                        <div class="pane-pad"><a href="@m.EditorHref("edit", ed.Id)" class="btn btn-sm" vx-get vx-target="#pane">Reload it into the editor</a></div>
+                    </details>
+                }
+            </div>
+            <div class="SidePanel-foot">
+                <a href="@m.Address(m.After, keepEditor: false)" class="btn btn-sm" vx-get vx-target="#pane">Cancel</a>
+                <button type="submit" id="doc-save" class="btn btn-sm btn-primary" disabled="@(!m.CanWrite)" title="@(m.CanWrite ? null : "Needs the writer role on " + m.Db)">@(ed.Id is null ? "Insert" : "Save")</button>
+            </div>
+        </form>
+    </aside>
+}
+</div>

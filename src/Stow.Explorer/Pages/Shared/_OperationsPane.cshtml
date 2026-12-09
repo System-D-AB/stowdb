@@ -1,0 +1,27 @@
+@model Stow.Explorer.Pages.Operations.IndexModel
+<div class="PaneHeader">
+    <div class="PaneTitle"><h1>Operations</h1></div>
+    <nav class="UnderlineNav" aria-label="Server views">
+        <a href="@Addresses.Server" vx-get vx-target="#pane">Databases</a>
+        <a href="@Addresses.Principals" vx-get vx-target="#pane">Principals</a>
+        <a href="@Addresses.Operations" aria-current="page" vx-get vx-target="#pane">Operations</a>
+    </nav>
+</div>
+@* Health stays current over the stream while this pane is shown (HealthWatcher, one pipeline per principal). *@
+<div class="pane-pad stack-4" vx-sse="/_vaxel/stream">
+    <section class="Card">
+        <div class="ListRow"><strong>Capabilities</strong><span class="muted small mono">GET /v2/_capabilities</span></div>
+        <dl class="KeyValue pane-pad">
+            <dt>Protocol</dt><dd>@(Model.Capabilities?.Protocol ?? "—")</dd>
+            <dt>Storage format</dt><dd>@(Model.Capabilities?.StorageFormat.ToString() ?? "—")</dd>
+            <dt>Server</dt><dd>@(Model.Capabilities?.Server ?? "—")</dd>
+        </dl>
+    </section>
+    <section class="Card">
+        <div class="ListRow"><strong>Health</strong></div>
+        <dl class="KeyValue pane-pad">
+            <dt><span class="mono">/health/live</span></dt><dd id="health-live"><partial name="_HealthLabel" model='(Model.Live, "live", "not answering")' /></dd>
+            <dt><span class="mono">/health/ready</span></dt><dd id="health-ready"><partial name="_HealthLabel" model='(Model.Ready, "ready", "not ready")' /></dd>
+        </dl>
+    </section>
+</div>

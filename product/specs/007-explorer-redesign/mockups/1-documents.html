@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup 1 · Documents</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<div class="shell">
+<header class="hdr">
+  <a href="#" class="brand"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="12" height="4" rx="1"/><rect x="2" y="7" width="12" height="3" rx="1"/><rect x="2" y="11" width="12" height="3" rx="1"/></svg><span>StowDB</span><span class="l">Explorer</span></a>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="4-databases.html">127.0.0.1:5500</a><span>/</span><a href="#">shop</a><span>/</span><b>customers</b></nav>
+  <div class="grow"></div>
+  <button type="button" class="btn btn-sm jump"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span class="grow" style="text-align:left">Jump to a database, box or view</span><span class="mono kbd">Ctrl K</span></button>
+  <button type="button" class="ibtn" aria-label="Switch theme" title="Switch theme"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 0 0 11z" fill="currentColor"/></svg></button>
+  <button type="button" class="btn btn-sm" style="background:transparent;border-color:transparent;gap:8px" aria-label="Account: admin"><span class="avatar">a</span><span>admin</span><span class="label">admin on *</span><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+</header>
+
+<div class="body">
+  <aside class="tree" aria-label="Navigation">
+    <label style="display:block;padding:0 4px 8px"><input type="search" class="sel-in lg" style="width:100%" placeholder="Filter databases and boxes" aria-label="Filter databases and boxes"></label>
+    <a href="4-databases.html" class="tnode srv"><span class="grow">127.0.0.1:5500</span><span class="dot" title="Connected"></span></a>
+    <a href="#" class="tnode"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#59636e" stroke-width="1.5" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg><span>default</span></a>
+    <a href="#" class="tnode"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#59636e" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg><span class="grow">shop</span><span class="counter">4</span></a>
+    <a href="#" class="tnode box sel">customers</a>
+    <a href="#" class="tnode box ctx">orders</a>
+    <a href="#" class="tnode box">products</a>
+    <a href="#" class="tnode box">reviews</a>
+    <a href="#" class="tnode box muted" style="font-size:12px">+ New box</a>
+    <div class="sep"></div>
+    <a href="#" class="tnode">Principals</a>
+    <a href="#" class="tnode">Operations</a>
+  </aside>
+
+  <main class="pane">
+    <nav class="tabstrip" aria-label="Open boxes">
+      <a href="#" class="tab on" aria-current="page"><span><span class="db">shop ›</span> customers</span><button type="button" class="ibtn" aria-label="Close tab">×</button></a>
+      <a href="#" class="tab"><span><span class="db">shop ›</span> orders</span><span class="dirty" title="Unsaved query"></span></a>
+      <a href="#" class="tab"><span><span class="db">shop ›</span> products</span><button type="button" class="ibtn" aria-label="Close tab">×</button></a>
+      <a href="#" class="tab"><span><span class="db">shop ›</span> products <span class="label" style="height:16px;font-size:11px">2</span></span><button type="button" class="ibtn" aria-label="Close tab">×</button></a>
+      <div class="grow"></div>
+      <span class="muted" style="font-size:12px;padding:0 8px 10px">A box opens in the current tab; right-click for a new one</span>
+    </nav>
+
+    <div class="head">
+      <div class="title"><h1>customers</h1><span class="label mono">id · Guid</span><div class="grow"></div><button type="button" class="ibtn" aria-label="Refresh" title="Refresh">↻</button></div>
+      <nav class="tabs" aria-label="Box views"><a href="#" class="on">Documents</a><a href="3-schema.html">Schema</a><a href="2-indexes.html">Indexes <span class="counter">5</span></a></nav>
+    </div>
+
+    <section aria-label="Query" style="padding:16px 24px 0">
+      <div class="qbox">
+        <div class="qrow">
+          <span class="k">Where</span>
+          <span class="muted" style="font-size:12px">No condition: every document, in id order</span>
+          <button type="button" class="btn btn-sm btn-dash">+ Condition</button>
+          <div class="grow"></div>
+          <label>Sort <select class="sel-in"><option>id ascending</option><option>tier ascending</option></select></label>
+          <label>Take <select class="sel-in"><option>25</option><option>10</option><option>50</option><option>100</option></select></label>
+          <button type="button" class="btn btn-sm">Explain</button>
+          <button type="button" class="btn btn-sm">Count</button>
+          <button type="button" class="btn btn-sm btn-primary">▶ Run</button>
+        </div>
+        <details class="qbody"><summary><span class="mono muted">POST …/customers/_query</span><span class="mono js">{"take":25}</span><a href="#">Edit as JSON</a><a href="#">Copy as cURL</a></summary></details>
+      </div>
+      <p class="hint">Fields offered: <span class="mono">id</span>, <span class="mono">email</span>, <span class="mono">home.city</span>, <span class="mono">tier</span>, from this box's indexes. <a href="2-indexes.html">Index another field</a></p>
+    </section>
+
+    <div class="toolbar">
+      <button type="button" class="btn btn-sm">+ Insert document</button>
+      <div class="grow"></div>
+      <span class="muted" style="font-size:12px">25 shown · more follow</span>
+      <div class="seg" role="group" aria-label="Page"><button type="button">First</button><button type="button">Next ›</button></div>
+      <div class="seg" role="group" aria-label="View"><button type="button">List</button><button type="button" class="on">Table</button><button type="button">JSON</button></div>
+    </div>
+
+    <div class="card">
+      <table class="grid">
+        <thead><tr><th style="width:140px">id</th><th>name</th><th>email</th><th>tier</th><th>home</th><th>phone</th><th>createdAt (UTC)</th><th style="width:120px"><span class="vh">Actions</span></th></tr></thead>
+        <tbody>
+          <tr><td class="mono muted" title="Full id on hover; copies whole">…adbf3a6fb74d</td><td class="s">Grace Hopper</td><td class="mono s">grace.hopper0@example.com</td><td><span class="label">Silver</span></td><td class="mono muted">{ city, country, street }</td><td class="mono s">+1-555-2369</td><td class="mono">2026-01-01 00:00</td><td><div class="rowact"><button class="ibtn" aria-label="Edit">✎</button><button class="ibtn" aria-label="Copy JSON">⧉</button><button class="ibtn" aria-label="Clone">⊕</button><button class="ibtn ibtn-danger" aria-label="Delete">🗑</button></div></td></tr>
+          <tr><td class="mono muted">…b3c707dbaef2</td><td class="s">Radia Knuth</td><td class="mono s">radia.knuth1@example.com</td><td><span class="label">Basic</span></td><td class="mono muted">{ city, country, street }</td><td class="mono nul">null</td><td class="mono">2026-01-01 00:01</td><td><div class="rowact"><button class="ibtn" aria-label="Edit">✎</button><button class="ibtn" aria-label="Copy JSON">⧉</button><button class="ibtn" aria-label="Clone">⊕</button><button class="ibtn ibtn-danger" aria-label="Delete">🗑</button></div></td></tr>
+          <tr class="hov"><td class="mono muted">…2722fbb9e4fe</td><td class="s">Frances Hopper</td><td class="mono s">frances.hopper2@example.com</td><td><span class="label">Basic</span></td><td class="mono muted">{ city, country, street }</td><td class="mono s">+1-555-1638</td><td class="mono">2026-01-01 00:02</td><td><div class="rowact"><button class="ibtn" aria-label="Edit">✎</button><button class="ibtn" aria-label="Copy JSON">⧉</button><button class="ibtn" aria-label="Clone">⊕</button><button class="ibtn ibtn-danger" aria-label="Delete">🗑</button></div></td></tr>
+          <tr><td class="mono muted">…9aadebb3bf29</td><td class="s">Ken Liskov</td><td class="mono s">ken.liskov3@example.com</td><td><span class="label">Basic</span></td><td class="mono muted">{ city, country, street }</td><td class="mono s">+1-555-8129</td><td class="mono">2026-01-01 00:03</td><td><div class="rowact"><button class="ibtn" aria-label="Edit">✎</button><button class="ibtn" aria-label="Copy JSON">⧉</button><button class="ibtn" aria-label="Clone">⊕</button><button class="ibtn ibtn-danger" aria-label="Delete">🗑</button></div></td></tr>
+          <tr><td class="mono muted">…e53e429bcf75</td><td class="s">Alan Berners-Lee</td><td class="mono s">alan.berners-lee4@example.com</td><td><span class="label">Silver</span></td><td class="mono muted">{ city, country, street }</td><td class="mono s">+1-555-7895</td><td class="mono">2026-01-01 00:04</td><td><div class="rowact"><button class="ibtn" aria-label="Edit">✎</button><button class="ibtn" aria-label="Copy JSON">⧉</button><button class="ibtn" aria-label="Clone">⊕</button><button class="ibtn ibtn-danger" aria-label="Delete">🗑</button></div></td></tr>
+          <tr><td class="mono muted">…ca918154357b</td><td class="s">Alan Knuth</td><td class="mono s">alan.knuth5@example.com</td><td><span class="label">Basic</span></td><td class="mono muted">{ city, country, street }</td><td class="mono s">+1-555-7759</td><td class="mono">2026-01-01 00:05</td><td><div class="rowact"><button class="ibtn" aria-label="Edit">✎</button><button class="ibtn" aria-label="Copy JSON">⧉</button><button class="ibtn" aria-label="Clone">⊕</button><button class="ibtn ibtn-danger" aria-label="Delete">🗑</button></div></td></tr>
+          <tr><td class="mono muted">…ea1527eeee80</td><td class="s">Ada Perlman</td><td class="mono s">ada.perlman6@example.com</td><td><span class="label">Basic</span></td><td class="mono muted">{ city, country, street }</td><td class="mono s">+1-555-2680</td><td class="mono">2026-01-01 00:06</td><td><div class="rowact"><button class="ibtn" aria-label="Edit">✎</button><button class="ibtn" aria-label="Copy JSON">⧉</button><button class="ibtn" aria-label="Clone">⊕</button><button class="ibtn ibtn-danger" aria-label="Delete">🗑</button></div></td></tr>
+          <tr><td class="mono muted">…d59ab0449503</td><td class="s">Donald Thompson</td><td class="mono s">donald.thompson7@example.com</td><td><span class="label">Gold</span></td><td class="mono muted">{ city, country, street }</td><td class="mono s">+1-555-6316</td><td class="mono">2026-01-01 00:07</td><td><div class="rowact"><button class="ibtn" aria-label="Edit">✎</button><button class="ibtn" aria-label="Copy JSON">⧉</button><button class="ibtn" aria-label="Clone">⊕</button><button class="ibtn ibtn-danger" aria-label="Delete">🗑</button></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grow" style="min-height:16px"></div>
+  </main>
+</div>
+
+<div class="menu" role="menu" aria-label="Box orders" style="top:236px;left:150px">
+  <a href="#" role="menuitem">Open in new tab<span class="k">Ctrl+click</span></a>
+  <a href="#" role="menuitem">Open here<span class="k">click</span></a>
+  <div class="sep"></div>
+  <a href="#" role="menuitem">Refresh</a>
+  <a href="#" role="menuitem" style="color:#d1242f">Drop box…</a>
+</div>
+<div class="menu" role="menu" aria-label="Tab shop products" style="top:84px;left:620px">
+  <a href="#" role="menuitem">Duplicate tab</a>
+  <a href="#" role="menuitem">Copy link</a>
+  <div class="sep"></div>
+  <a href="#" role="menuitem">Close<span class="k">middle-click</span></a>
+  <a href="#" role="menuitem">Close others</a>
+  <a href="#" role="menuitem">Close all</a>
+</div>
+
+<footer class="ftr"><span><span class="dot"></span> Local server 127.0.0.1:5500</span><span>Durability: buffered</span><div class="grow"></div><span>Last run: 25 rows · more follow · answered by <span class="mono">id</span></span></footer>
+</div>
+</body>
+</html>

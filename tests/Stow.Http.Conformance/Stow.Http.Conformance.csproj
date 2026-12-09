@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Stow.Server\Stow.Server.csproj" />
+    <ProjectReference Include="..\..\src\Stow.Server.Local\Stow.Server.Local.csproj" />
+    <ProjectReference Include="..\..\src\Stow.Client\Stow.Client.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="FluentAssertions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 229 R15: skip by name on the engine a test does not describe. -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\TestIds.cs" Link="Shared\TestIds.cs" />
+  </ItemGroup>
+
+</Project>

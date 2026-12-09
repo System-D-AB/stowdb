@@ -1,0 +1,76 @@
+@model Stow.Explorer.Pages.Principals.IndexModel
+@* Users and grants (spec 007 R9): the token shown once; each grant revoked on its own; admin only on *. *@
+<div class="PaneHeader">
+    <div class="PaneTitle"><h1>Principals</h1></div>
+    <nav class="UnderlineNav" aria-label="Server views">
+        <a href="@Addresses.Server" vx-get vx-target="#pane">Databases</a>
+        <a href="@Addresses.Principals" aria-current="page" vx-get vx-target="#pane">Principals <span class="Counter">@Model.Users.Count</span></a>
+        <a href="@Addresses.Operations" vx-get vx-target="#pane">Operations</a>
+    </nav>
+</div>
+
+<partial name="_WirePath" model='new WirePath("GET", "/v2/_users", Standalone: true)' />
+
+@if (Model.NewlyMintedToken is { } token)
+{
+    <div class="Info">
+        <div class="stack grow">
+            <strong>Token for @Model.NewlyMintedId, shown once.</strong>
+            <div class="Token"><span class="grow">@token</span><button type="button" class="btn btn-sm" data-island="clipboard" data-copy-text="@token">Copy</button></div>
+            <p>Give it to the user now; the server never shows it again.</p>
+        </div>
+    </div>
+}
+
+<div class="Toolbar">
+    <form method="post" asp-page="/Principals/Index" asp-page-handler="CreateUser" class="row-wrap" vx-post vx-target="#pane">
+        <input type="text" name="id" class="form-control input-sm mono" placeholder="user id" aria-label="User id" required />
+        <input type="password" name="secret" class="form-control input-sm" placeholder="secret" aria-label="Secret" required autocomplete="new-password" />
+        <button type="submit" class="btn btn-sm btn-primary" disabled="@(!Model.IsAdmin)" title="@(Model.IsAdmin ? null : "Needs the admin role")">@Octicons.Plus(14) Create user</button>
+    </form>
+    <div class="grow"></div>
+    <form method="post" asp-page="/Principals/Index" asp-page-handler="GrantRole" class="row-wrap" vx-post vx-target="#pane">
+        <input type="text" name="id" class="form-control input-sm mono" placeholder="user id" aria-label="Grant to user" required list="user-ids" />
+        <datalist id="user-ids">@foreach (var u in Model.Users) { <option value="@u.Id"></option> }</datalist>
+        <select name="database" class="form-select input-sm" aria-label="Database">
+            @foreach (var db in Model.Databases) { <option value="@db.Name">@db.Name</option> }
+        </select>
+        <select name="role" class="form-select input-sm" aria-label="Role">
+            <option value="reader">reader</option><option value="writer">writer</option><option value="owner">owner</option><option value="admin">admin (on *)</option>
+        </select>
+        <button type="submit" class="btn btn-sm" disabled="@(!Model.IsAdmin)" title="@(Model.IsAdmin ? null : "Needs the admin role")">Grant</button>
+    </form>
+</div>
+
+<div class="Card Card-scroll">
+    <table class="Table Table--roomy">
+        <thead><tr><th>User</th><th>Created (UTC)</th><th>Grants</th><th><span class="vh">Actions</span></th></tr></thead>
+        <tbody>
+        @foreach (var u in Model.Users)
+        {
+            var dialog = "delete-user-" + System.Text.RegularExpressions.Regex.Replace(u.Id, @"[^A-Za-z0-9:_-]", "_");
+            <tr>
+                <td class="mono"><strong>@u.Id</strong></td>
+                <td class="mono muted">@u.CreatedAt</td>
+                <td>
+                    <div class="row-wrap">
+                    @foreach (var g in u.Grants)
+                    {
+                        <span class="Chip">@g.Key <span class="Label">@g.Value</span>
+                            <form method="post" asp-page="/Principals/Index" asp-page-handler="RevokeGrant" vx-post vx-target="#pane">
+                                <input type="hidden" name="id" value="@u.Id" /><input type="hidden" name="database" value="@g.Key" />
+                                <button type="submit" class="btn-icon" aria-label="Revoke @g.Value on @g.Key from @u.Id" disabled="@(!Model.IsAdmin)">@Octicons.X(12)</button>
+                            </form>
+                        </span>
+                    }
+                    </div>
+                </td>
+                <td class="right">
+                    <button type="button" class="btn btn-sm btn-danger" vx-on="click | set confirmText = ''; click | showModal #@dialog" disabled="@(!Model.IsAdmin)" title="@(Model.IsAdmin ? null : "Needs the admin role")">Delete…</button>
+                </td>
+            </tr>
+            <tr hidden><td colspan="4"><partial name="_GuardedDelete" model='new GuardedDelete(dialog, $"Delete user {u.Id}?", "Its token stops working at once. The last server admin cannot be deleted; the server refuses.", u.Id, "/principals?handler=RevokeUser", "Delete user", new[] { ("id", u.Id) })' /></td></tr>
+        }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Explorer · Documents</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#0969da;text-decoration:none}a:hover{color:#0550ae;text-decoration:underline}
+.ex{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5;color:#1f2328;background:#ffffff}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;font-size:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #d1d9e0;border-radius:6px;background:#f6f8fa;color:#25292e;font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#eff2f5}
+.btn-sm{height:28px;padding:0 10px;font-size:12px}
+.btn-primary{background:#1f883d;border-color:rgba(31,35,40,.15);color:#ffffff}
+.btn-primary:hover{background:#1c8139}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;border-radius:6px;background:transparent;color:#59636e;cursor:pointer}
+.ibtn:hover{background:#eff2f5;color:#1f2328}
+.ibtn-danger:hover{background:#ffebe9;color:#d1242f}
+.label{display:inline-flex;align-items:center;height:20px;padding:0 7px;border:1px solid #d1d9e0;border-radius:999px;font-size:12px;font-weight:500;color:#59636e;white-space:nowrap}
+.counter{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:#818b981f;font-size:12px;font-weight:500;line-height:18px;text-align:center;color:#1f2328}
+.tree a{color:#1f2328}
+.tree a:hover{text-decoration:none;background:#818b981a}
+.tnode{display:flex;align-items:center;gap:6px;height:30px;padding:0 8px;border-radius:6px;font-size:14px}
+.sel{background:#818b9826;font-weight:600}
+.tabs a{display:inline-flex;align-items:center;gap:6px;height:48px;padding:0 8px;color:#1f2328;border-bottom:2px solid transparent}
+.tabs a:hover{text-decoration:none;border-bottom-color:#d1d9e0}
+.tabs a.on{font-weight:600;border-bottom-color:#fd8c73}
+.sel-in{height:28px;padding:0 8px;border:1px solid #d1d9e0;border-radius:6px;background:#ffffff;color:#1f2328;font:inherit;font-size:12px}
+.seg{display:inline-flex;border:1px solid #d1d9e0;border-radius:6px;overflow:hidden}
+.seg button{height:28px;padding:0 10px;border:0;border-left:1px solid #d1d9e0;background:#ffffff;font:inherit;font-size:12px;color:#59636e;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.seg button:first-child{border-left:0}
+.seg button.on{background:#f6f8fa;color:#1f2328;font-weight:600}
+.grid{width:100%;border-collapse:collapse}
+.grid th{position:sticky;top:0;background:#f6f8fa;text-align:left;font-size:12px;font-weight:600;color:#59636e;padding:6px 12px;border-bottom:1px solid #d1d9e0;white-space:nowrap}
+.grid td{padding:6px 12px;border-bottom:1px solid #d8dee4;white-space:nowrap;vertical-align:middle}
+.grid tr:hover td{background:#f6f8fa}
+.rowact{display:flex;gap:2px;justify-content:flex-end;opacity:0}
+.grid tr:hover .rowact,.grid tr.hov .rowact{opacity:1}
+.grid tr.hov td{background:#f6f8fa}
+.s{color:#0a3069}.n{color:#0550ae}.nul{color:#59636e;font-style:italic}
+.ctx{background:#818b981a}
+.tab{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 10px 0 12px;margin-bottom:-1px;border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;color:#59636e;font-size:13px;white-space:nowrap}
+.tab:hover{color:#1f2328;text-decoration:none;background:#eff2f5}
+.tab.on{background:#ffffff;border-color:#d1d9e0;color:#1f2328;font-weight:600}
+.menu{position:absolute;z-index:5;min-width:180px;padding:4px 0;background:#ffffff;border:1px solid #d1d9e0;border-radius:6px;box-shadow:0 8px 24px rgba(31,35,40,.12);display:flex;flex-direction:column}
+.menu a{display:flex;align-items:center;gap:8px;height:30px;padding:0 12px;color:#1f2328;font-size:13px}
+.menu a:hover{background:#f6f8fa;text-decoration:none}
+.menu .sep{height:1px;background:#d1d9e0;margin:4px 0}
+.menu .kbd{margin-left:auto;font-size:11px;color:#59636e}
+</style>
+</helmet>
+<div class="ex" style="min-height: 900px; display: flex; flex-direction: column; position: relative">
+
+<header style="height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #f6f8fa; border-bottom: 1px solid #d1d9e0">
+  <a href="#" style="display: flex; align-items: center; gap: 8px; color: #1f2328; font-weight: 600">
+    <svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="12" height="4" rx="1"></rect><rect x="2" y="7" width="12" height="3" rx="1"></rect><rect x="2" y="11" width="12" height="3" rx="1"></rect></svg>
+    <span>StowDB</span><span style="font-weight: 400; color: #59636e">Explorer</span>
+  </a>
+  <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 6px; margin-left: 12px; font-size: 14px; color: #59636e">
+    <a href="#" style="color: #59636e">127.0.0.1:5500</a><span>/</span><a href="#" style="color: #59636e">shop</a><span>/</span><span style="color: #1f2328; font-weight: 600">customers</span>
+  </nav>
+  <div style="flex-grow: 1"></div>
+  <button type="button" class="btn btn-sm" style="width: 300px; justify-content: flex-start; background: #ffffff; color: #59636e; font-weight: 400">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5L14 14"></path></svg>
+    <span style="flex-grow: 1; text-align: left">Jump to a database, box or view</span>
+    <span class="mono" style="border: 1px solid #d1d9e0; border-radius: 4px; padding: 0 4px; font-size: 11px">Ctrl K</span>
+  </button>
+  <button type="button" class="ibtn" aria-label="Switch theme" title="Switch theme">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M8 2.5a5.5 5.5 0 0 0 0 11z" fill="currentColor"></path></svg>
+  </button>
+  <button type="button" class="btn btn-sm" style="background: transparent; border-color: transparent; gap: 8px" aria-label="Account: admin">
+    <span style="width: 24px; height: 24px; border-radius: 50%; background: #ddf4ff; color: #0969da; display: inline-flex; align-items: center; justify-content: center; font-weight: 600">a</span>
+    <span>admin</span><span class="label">admin on *</span>
+    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+  </button>
+</header>
+
+<div style="flex-grow: 1; display: flex; flex-wrap: wrap; min-height: 0">
+
+  <aside class="tree" aria-label="Navigation" style="flex: 1 1 260px; max-width: 280px; border-right: 1px solid #d1d9e0; padding: 12px 8px; display: flex; flex-direction: column; gap: 2px">
+    <label style="display: block; padding: 0 4px 8px">
+      <input type="search" placeholder="Filter databases and boxes" aria-label="Filter databases and boxes" class="sel-in" style="width: 100%; box-sizing: border-box; height: 32px; font-size: 14px">
+    </label>
+    <a href="#" class="tnode" style="color: #59636e; font-size: 12px; font-weight: 600">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+      <span style="flex-grow: 1">127.0.0.1:5500</span><span style="width: 8px; height: 8px; border-radius: 50%; background: #1a7f37" title="Connected"></span>
+    </a>
+    <a href="#" class="tnode">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#59636e" stroke-width="1.5" aria-hidden="true"><path d="M6 4l4 4-4 4"></path></svg>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#59636e" stroke-width="1.4" aria-hidden="true"><ellipse cx="8" cy="4" rx="5.5" ry="2"></ellipse><path d="M2.5 4v8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2V4M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2"></path></svg>
+      <span>default</span>
+    </a>
+    <a href="#" class="tnode">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#59636e" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#59636e" stroke-width="1.4" aria-hidden="true"><ellipse cx="8" cy="4" rx="5.5" ry="2"></ellipse><path d="M2.5 4v8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2V4M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2"></path></svg>
+      <span style="flex-grow: 1">shop</span><span class="counter">4</span>
+    </a>
+    <sc-for list="{{boxes}}" as="b" hint-placeholder-count="4">
+      <a href="#" class="tnode {{b.cls}}" style="padding-left: 46px">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#59636e" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M6 6.5v7"></path></svg>
+        <span style="flex-grow: 1">{{b.name}}</span>
+      </a>
+    </sc-for>
+    <a href="#" class="tnode" style="padding-left: 46px; color: #59636e; font-size: 12px">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg>New box
+    </a>
+    <div style="height: 1px; background: #d1d9e0; margin: 10px 4px"></div>
+    <a href="#" class="tnode">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#59636e" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"></circle><path d="M3 13.5c.8-2.5 2.7-3.5 5-3.5s4.2 1 5 3.5"></path></svg>Principals
+    </a>
+    <a href="#" class="tnode">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#59636e" stroke-width="1.4" aria-hidden="true"><path d="M1.5 8h3l2-4 3 8 2-4h3"></path></svg>Operations
+    </a>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <nav aria-label="Open boxes" style="display: flex; align-items: flex-end; gap: 2px; height: 40px; padding: 0 8px; background: #f6f8fa; border-bottom: 1px solid #d1d9e0; overflow-x: auto">
+      <a href="#" class="tab on" aria-current="page">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#59636e" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M6 6.5v7"></path></svg>
+        <span><span style="color: #59636e; font-weight: 400">shop ›</span> customers</span>
+        <button type="button" class="ibtn" style="width: 20px; height: 20px" aria-label="Close tab shop customers"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"></path></svg></button>
+      </a>
+      <a href="#" class="tab">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#59636e" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M6 6.5v7"></path></svg>
+        <span><span style="font-weight: 400">shop ›</span> orders</span>
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: #9a6700; margin: 0 6px" title="Unsaved query"></span>
+      </a>
+      <a href="#" class="tab">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#59636e" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M6 6.5v7"></path></svg>
+        <span><span style="font-weight: 400">shop ›</span> products</span>
+        <button type="button" class="ibtn" style="width: 20px; height: 20px" aria-label="Close tab shop products"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"></path></svg></button>
+      </a>
+      <a href="#" class="tab">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#59636e" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M6 6.5v7"></path></svg>
+        <span><span style="font-weight: 400">shop ›</span> products <span class="label" style="height: 16px; font-size: 11px">2</span></span>
+        <button type="button" class="ibtn" style="width: 20px; height: 20px" aria-label="Close tab shop products 2"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"></path></svg></button>
+      </a>
+      <div style="flex-grow: 1"></div>
+      <span style="font-size: 12px; color: #59636e; padding: 0 8px 10px">A box opens in the current tab; right-click for a new one</span>
+    </nav>
+    <div style="padding: 16px 24px 0; border-bottom: 1px solid #d1d9e0">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+        <h1 style="margin: 0; font-size: 20px; font-weight: 600">customers</h1>
+        <span class="label mono">id · Guid</span>
+        <div style="flex-grow: 1"></div>
+        <button type="button" class="ibtn" aria-label="Refresh box" title="Refresh">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2.5v3h-3"></path></svg>
+        </button>
+      </div>
+      <nav class="tabs" aria-label="Box views" style="display: flex; gap: 8px; margin-top: 4px">
+        <a href="#" class="on">Documents</a>
+        <a href="Schema.dc.html">Schema</a>
+        <a href="Indexes.dc.html">Indexes <span class="counter">4</span></a>
+      </nav>
+    </div>
+
+    <section aria-label="Query" style="padding: 16px 24px 0">
+      <div style="border: 1px solid #d1d9e0; border-radius: 6px">
+        <div style="display: flex; align-items: center; gap: 8px; padding: 8px; flex-wrap: wrap">
+          <span style="font-size: 12px; font-weight: 600; color: #59636e; width: 40px">Where</span>
+          <span style="font-size: 12px; color: #59636e">No condition: every document, in id order</span>
+          <button type="button" class="btn btn-sm" style="background: transparent; border-style: dashed; color: #59636e">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg>Condition
+          </button>
+          <div style="flex-grow: 1"></div>
+          <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #59636e">Sort
+            <select class="sel-in"><option>id ascending</option><option>tier ascending</option></select>
+          </label>
+          <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #59636e">Take
+            <select class="sel-in"><option>25</option><option>10</option><option>50</option><option>100</option></select>
+          </label>
+          <button type="button" class="btn btn-sm">Explain</button>
+          <button type="button" class="btn btn-sm">Count</button>
+          <button type="button" class="btn btn-sm btn-primary">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.5v9l7-4.5z"></path></svg>Run
+          </button>
+        </div>
+        <details style="border-top: 1px solid #d1d9e0; background: #f6f8fa; border-radius: 0 0 6px 6px">
+          <summary style="display: flex; align-items: center; gap: 10px; padding: 6px 10px; cursor: pointer; font-size: 12px; color: #59636e; list-style: none">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 4l4 4-4 4"></path></svg>
+            <span class="mono" style="color: #59636e">POST …/customers/_query</span>
+            <span class="mono" style="color: #1f2328; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 200px; min-width: 0">{"take":25}</span>
+            <a href="#">Edit as JSON</a><a href="#">Copy as cURL</a>
+          </summary>
+        </details>
+      </div>
+      <p style="margin: 6px 0 0; font-size: 12px; color: #59636e">Fields offered: <span class="mono">id</span>, <span class="mono">email</span>, <span class="mono">home.city</span>, <span class="mono">tier</span>, from this box's indexes. <a href="Indexes.dc.html">Index another field</a></p>
+    </section>
+
+    <div style="display: flex; align-items: center; gap: 8px; padding: 12px 24px; flex-wrap: wrap">
+      <button type="button" class="btn btn-sm">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3v10M3 8h10"></path></svg>Insert document
+      </button>
+      <div style="flex-grow: 1"></div>
+      <span style="font-size: 12px; color: #59636e">25 shown · more follow</span>
+      <div class="seg" role="group" aria-label="Page">
+        <button type="button">First</button><button type="button">Next ›</button>
+      </div>
+      <div class="seg" role="group" aria-label="View">
+        <button type="button">List</button><button type="button" class="on">Table</button><button type="button">JSON</button>
+      </div>
+    </div>
+
+    <div style="margin: 0 24px; border: 1px solid #d1d9e0; border-radius: 6px; overflow-x: auto">
+      <table class="grid">
+        <thead><tr><th style="width: 140px">id</th><th>name</th><th>email</th><th>tier</th><th>home</th><th>phone</th><th>createdAt (UTC)</th><th style="width: 120px"><span style="position: absolute; left: -9999px">Actions</span></th></tr></thead>
+        <tbody>
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+            <tr class="{{r.cls}}">
+              <td class="mono" style="color: #59636e" title="Full id on hover; copies whole">…{{r.id}}</td>
+              <td class="s">{{r.name}}</td>
+              <td class="mono s">{{r.email}}</td>
+              <td><span class="label">{{r.tier}}</span></td>
+              <td class="mono" style="color: #59636e">{ city, country, street }</td>
+              <td class="mono {{r.phoneCls}}">{{r.phone}}</td>
+              <td class="mono">{{r.created}}</td>
+              <td>
+                <div class="rowact">
+                  <button type="button" class="ibtn" aria-label="Edit document" title="Edit"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M11 2.5l2.5 2.5L6 12.5H3.5V10z"></path></svg></button>
+                  <button type="button" class="ibtn" aria-label="Copy JSON" title="Copy JSON"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"></path></svg></button>
+                  <button type="button" class="ibtn" aria-label="Clone document" title="Clone"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"></rect><path d="M8 5.5v5M5.5 8h5"></path></svg></button>
+                  <button type="button" class="ibtn ibtn-danger" aria-label="Delete document" title="Delete"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 9h5.6l.7-9"></path></svg></button>
+                </div>
+              </td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+    <div style="flex-grow: 1; min-height: 16px"></div>
+  </main>
+</div>
+
+<div class="menu" role="menu" aria-label="Box orders" style="top: 236px; left: 150px">
+  <a href="#" role="menuitem">Open in new tab<span class="kbd">Ctrl+click</span></a>
+  <a href="#" role="menuitem">Open here<span class="kbd">click</span></a>
+  <div class="sep"></div>
+  <a href="#" role="menuitem">Refresh</a>
+  <a href="#" role="menuitem" style="color: #d1242f">Drop box…</a>
+</div>
+<div class="menu" role="menu" aria-label="Tab shop products" style="top: 84px; left: 620px">
+  <a href="#" role="menuitem">Duplicate tab</a>
+  <a href="#" role="menuitem">Copy link</a>
+  <div class="sep"></div>
+  <a href="#" role="menuitem">Close<span class="kbd">middle-click</span></a>
+  <a href="#" role="menuitem">Close others</a>
+  <a href="#" role="menuitem">Close all</a>
+</div>
+<footer style="height: 28px; display: flex; align-items: center; gap: 16px; padding: 0 16px; border-top: 1px solid #d1d9e0; background: #f6f8fa; font-size: 12px; color: #59636e; flex-wrap: wrap">
+  <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1a7f37"></span>Local server 127.0.0.1:5500</span>
+  <span>Durability: buffered</span>
+  <div style="flex-grow: 1"></div>
+  <span>Last run: 25 rows · more follow · answered by <span class="mono">id</span></span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var names = ['customers', 'orders', 'products', 'reviews'];
+    var boxes = names.map(function (n) { return { name: n, cls: n === 'customers' ? 'sel' : (n === 'orders' ? 'ctx' : '') }; });
+    var rows = [
+      ['adbf3a6fb74d', 'Grace Hopper', 'grace.hopper0@example.com', 'Silver', '+1-555-2369', '2026-01-01 00:00'],
+      ['b3c707dbaef2', 'Radia Knuth', 'radia.knuth1@example.com', 'Basic', null, '2026-01-01 00:01'],
+      ['2722fbb9e4fe', 'Frances Hopper', 'frances.hopper2@example.com', 'Basic', '+1-555-1638', '2026-01-01 00:02'],
+      ['9aadebb3bf29', 'Ken Liskov', 'ken.liskov3@example.com', 'Basic', '+1-555-8129', '2026-01-01 00:03'],
+      ['e53e429bcf75', 'Alan Berners-Lee', 'alan.berners-lee4@example.com', 'Silver', '+1-555-7895', '2026-01-01 00:04'],
+      ['ca918154357b', 'Alan Knuth', 'alan.knuth5@example.com', 'Basic', '+1-555-7759', '2026-01-01 00:05'],
+      ['ea1527eeee80', 'Ada Perlman', 'ada.perlman6@example.com', 'Basic', '+1-555-2680', '2026-01-01 00:06'],
+      ['d59ab0449503', 'Donald Thompson', 'donald.thompson7@example.com', 'Gold', '+1-555-6316', '2026-01-01 00:07']
+    ].map(function (r, i) {
+      return { id: r[0], name: r[1], email: r[2], tier: r[3], phone: r[4] === null ? 'null' : r[4], phoneCls: r[4] === null ? 'nul' : 's', created: r[5], cls: i === 2 ? 'hov' : '' };
+    });
+    return { boxes: boxes, rows: rows };
+  }
+}
+</script>
+</body>
+</html>

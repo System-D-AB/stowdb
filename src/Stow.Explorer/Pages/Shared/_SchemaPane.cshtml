@@ -1,0 +1,60 @@
+@model Stow.Explorer.Pages.SchemaModel
+@{ var m = Model; var sample = m.Shape?.SampleSize ?? 0; }
+<partial name="_BoxHeader" model='new BoxHeader(m.Db, m.Box, m.IdType, "schema", Addresses.Schema(m.Db, m.Box), m.IndexCount)' />
+
+<partial name="_WirePath" model='new WirePath("GET", $"/v2/dbs/{m.Db}/boxes/{m.Box}/_shape", Standalone: true)' />
+
+<div class="Info">
+    <span class="muted" aria-hidden="true">ⓘ</span>
+    <p>Observed in the newest <strong>@sample.ToString("N0")</strong> documents@(m.Shape?.Truncated == true ? " (truncated)" : ""). This is what the documents hold, not a rule: StowDB types only indexed fields.</p>
+    <a href="@Addresses.Schema(m.Db, m.Box)" class="btn btn-sm" vx-get vx-target="#pane">Sample again</a>
+</div>
+
+@if (m.Rows.Count == 0)
+{
+    <div class="Card"><partial name="_Blankslate" model='new Blankslate("Nothing observed", $"{m.Box} has no documents to sample.")' /></div>
+}
+else
+{
+    <div class="Card Card-scroll">
+        <table class="Table">
+            <thead><tr><th>Field</th><th>Observed types</th><th class="w-full">Present</th><th>Queryable</th></tr></thead>
+            <tbody>
+            @foreach (var r in m.Rows)
+            {
+                var pct = sample == 0 ? 0 : 100.0 * r.Present / sample;
+                var nullPct = sample == 0 ? 0 : 100.0 * r.Nulls / sample;
+                <tr>
+                    <td class="mono"><span class="muted">@r.Parent</span><strong>@r.Leaf</strong></td>
+                    <td>
+                        <div class="row-wrap">
+                            @foreach (var (type, count) in r.Types)
+                            {
+                                <span class="Label mono @(type == "object" ? "Label--done" : "Label--accent")">@type @count</span>
+                            }
+                            @if (r.Nulls > 0) { <span class="Label mono">null @r.Nulls</span> }
+                        </div>
+                    </td>
+                    <td>
+                        <div class="Bar-row">
+                            <div class="Bar"><i class="bar-fill" data-pct="@pct.ToString("0")"></i><i class="is-null bar-null" data-pct="@nullPct.ToString("0")"></i></div>
+                            <span class="Bar-pct">@pct.ToString("0")%</span>
+                        </div>
+                    </td>
+                    <td>
+                        @if (r.Index is not null)
+                        {
+                            <a href="@Addresses.Indexes(m.Db, m.Box)" class="mono" vx-get vx-target="#pane">@r.Index</a><span class="mono muted"> · @r.Operators</span>
+                        }
+                        else
+                        {
+                            <span class="small muted">Not indexed · <a href="@Addresses.Indexes(m.Db, m.Box)" vx-get vx-target="#pane">Create index</a></span>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <p class="Field-hint pane-pad"><span class="Swatch"></span> value <span class="Swatch is-null"></span> null</p>
+}

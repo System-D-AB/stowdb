@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- The layout, the catalogue and the seams (IOrderedStore, IOrderedWriter). Engine-free: it does not reference
+       SystemD.Crystal. The kernel leaf (Stow.Storage.Kernel) adapts it to SystemD.Crystal. -->
+
+</Project>

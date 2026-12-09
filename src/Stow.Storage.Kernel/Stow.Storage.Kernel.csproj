@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- 235 R1.2 (V62): StowDB's storage leaf on SystemD.Crystal. With Stow.Storage.Crystal it is one of the two
+       projects that reference the kernel. It holds the box-backed
+       ordered stores, the snapshot a query reads through, the document writer and the sequence. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\Stow.Layout\Stow.Layout.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SystemD.Crystal" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Stow.Storage.Kernel.Tests" />
+    <InternalsVisibleTo Include="Stow.Execution.Tests" />
+    <InternalsVisibleTo Include="Stow.Storage.Crystal" />
+  </ItemGroup>
+
+</Project>

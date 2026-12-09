@@ -1,0 +1,27 @@
+@model GuardedDelete
+@* Spec 007-0 R4.2 (GuardedDeleteDialog): the consequence stated, the name typed into confirmText (vx-bind="confirmText"),
+   the button enabled on a match against dataset.match (vx-attr:disabled="confirmText != dataset.match", and the server
+   checks the name again). The form works with script off: the dialog is then an ordinary form on the page, reached by its id. *@
+<dialog id="@Model.DialogId" class="Dialog" aria-labelledby="@Model.DialogId-title">
+    <form method="post" action="@Model.Action" vx-post vx-target="#pane">
+        <div class="Dialog-head">
+            <h2 id="@Model.DialogId-title">@Model.Title</h2>
+            <button type="button" class="btn-icon" vx-on="click | set confirmText = ''; click | close" aria-label="Close">@Octicons.X(16)</button>
+        </div>
+        <div class="Dialog-body">
+            <div class="Warn">@Model.Consequence</div>
+            @foreach (var (name, value) in Model.Hidden)
+            {
+                <input type="hidden" name="@name" value="@value" />
+            }
+            <label class="Field">
+                <span class="Field-label">Type <span class="mono">@Model.Name</span> to confirm</span>
+                <input type="text" name="typed" class="form-control input-block mono" autocomplete="off" vx-bind="confirmText" />
+            </label>
+        </div>
+        <div class="Dialog-foot">
+            <button type="button" class="btn btn-sm" vx-on="click | set confirmText = ''; click | close">Cancel</button>
+            <button type="submit" class="btn btn-sm btn-danger-solid" data-match="@Model.Name" vx-attr:disabled="confirmText != dataset.match">@Model.ConfirmLabel</button>
+        </div>
+    </form>
+</dialog>

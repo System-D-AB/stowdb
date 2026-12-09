@@ -1,0 +1,31 @@
+@model System.Collections.Generic.List<Notice>
+@* Spec 007-0 R6.5: refusals and outcomes, rendered by the server, dismissed by a form. *@
+@foreach (var n in Model)
+{
+    var tone = n.Tone switch { NoticeTone.Success => "success", NoticeTone.Attention => "attention", NoticeTone.Danger => "danger", _ => "info" };
+    <div class="Notice Notice--@tone" role="@(n.Tone == NoticeTone.Danger ? "alert" : "status")">
+        <div class="Notice-body">
+            <div class="Notice-title">@n.Title @if (n.Status > 0) { <span class="Notice-code">@n.Status</span> }</div>
+            @if (!string.IsNullOrEmpty(n.Code))
+            {
+                <div class="Notice-code">@n.Code</div>
+            }
+            @if (!string.IsNullOrEmpty(n.Body))
+            {
+                <div>@n.Body</div>
+            }
+            @if (!string.IsNullOrEmpty(n.Remedy))
+            {
+                <div class="Notice-remedy">@n.Remedy</div>
+            }
+            @if (!string.IsNullOrEmpty(n.LinkHref))
+            {
+                <div class="mt-2"><a href="@n.LinkHref" vx-get vx-target="#pane">@n.LinkText</a></div>
+            }
+        </div>
+        <form method="post" action="/shell?handler=Dismiss" vx-post vx-target="#notices">
+            <input type="hidden" name="url" value="@Context.Request.Path@Context.Request.QueryString" />
+            <button type="submit" class="btn-icon" aria-label="Dismiss">@Octicons.X(14)</button>
+        </form>
+    </div>
+}

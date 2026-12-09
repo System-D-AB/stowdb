@@ -1,0 +1,52 @@
+@model Stow.Explorer.Pages.DbModel
+@* The database pane (spec 007 R8.2): its stow_boxes with their id types, create, drop by typed name. *@
+<div class="PaneHeader">
+    <div class="PaneTitle">
+        <h1>@Model.Db</h1>
+        <span class="Label">database</span>
+        <span class="Label">@(Model.RoleHere ?? "no role")</span>
+    </div>
+    <nav class="UnderlineNav" aria-label="Database views">
+        <a href="@Addresses.Db(Model.Db)" aria-current="page" vx-get vx-target="#pane">Boxes <span class="Counter">@Model.Boxes.Count</span></a>
+    </nav>
+</div>
+
+<partial name="_WirePath" model='new WirePath("GET", $"/v2/dbs/{Model.Db}/boxes", Standalone: true)' />
+
+<div class="Toolbar">
+    <form method="post" asp-page="/Db" asp-page-handler="Create" class="row" vx-post vx-target="#pane" id="new-box">
+        <input type="hidden" name="db" value="@Model.Db" />
+        <input type="text" name="name" class="form-control input-sm mono" placeholder="new box name" aria-label="New box name" required pattern="[A-Za-z0-9_\-]+" />
+        <select name="idType" class="form-select input-sm" aria-label="Id type">
+            <option value="Guid">Guid ids</option>
+            <option value="Long">Long ids</option>
+            <option value="String">String ids</option>
+        </select>
+        <button type="submit" class="btn btn-sm btn-primary" disabled="@(!Model.CanOwn)" title="@(Model.CanOwn ? null : "Needs the owner role on " + Model.Db)">@Octicons.Plus(14) New box</button>
+    </form>
+</div>
+
+@if (Model.Boxes.Count == 0)
+{
+    <div class="Card"><partial name="_Blankslate" model='new Blankslate("No boxes", $"{Model.Db} holds no boxes yet. Create one above.")' /></div>
+}
+else
+{
+    <div class="Card">
+        @foreach (var box in Model.Boxes)
+        {
+            var dialog = "drop-box-" + System.Text.RegularExpressions.Regex.Replace(box.Name, @"[^A-Za-z0-9:_-]", "_");
+            <div class="ListRow">
+                @Octicons.Table(16)
+                <div class="ListRow-body">
+                    <a href="@Addresses.Documents(Model.Db, box.Name)" class="mono" vx-get vx-target="#pane"><strong>@box.Name</strong></a>
+                </div>
+                <a href="@Addresses.Documents(Model.Db, box.Name)" class="btn btn-sm" vx-get vx-target="#pane">Documents</a>
+                <a href="@Addresses.Schema(Model.Db, box.Name)" class="btn btn-sm" vx-get vx-target="#pane">Schema</a>
+                <a href="@Addresses.Indexes(Model.Db, box.Name)" class="btn btn-sm" vx-get vx-target="#pane">Indexes</a>
+                <button type="button" class="btn btn-sm btn-danger" vx-on="click | set confirmText = ''; click | showModal #@dialog" disabled="@(!Model.CanOwn)" title="@(Model.CanOwn ? null : "Needs the owner role on " + Model.Db)">Drop…</button>
+            </div>
+            <partial name="_GuardedDelete" model='new GuardedDelete(dialog, $"Drop box {box.Name}?", "This deletes every document and index in it. It cannot be undone.", box.Name, $"/db?handler=Drop", "Drop box", new[] { ("db", Model.Db), ("name", box.Name) })' />
+        }
+    </div>
+}

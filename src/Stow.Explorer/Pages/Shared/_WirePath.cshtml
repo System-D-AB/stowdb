@@ -1,0 +1,33 @@
+@model WirePath
+@* Spec 007-0 R1.7, design § 5a: the request this pane sends, as sent. Information, never a link. *@
+<details class="WirePath @(Model.Standalone ? "is-standalone" : "")" @(Model.Open ? "open" : "")>
+    <summary>
+        @Octicons.ChevronRight(12)
+        <span class="WirePath-method">@Model.Method @Model.Path</span>
+        @if (!string.IsNullOrEmpty(Model.Body))
+        {
+            <span class="WirePath-body">@Model.BodyOneLine</span>
+        }
+        @if (!string.IsNullOrEmpty(Model.Curl))
+        {
+            <button type="button" class="btn btn-sm btn-invisible" data-island="clipboard" data-copy-text="@Model.Curl">Copy as cURL</button>
+        }
+    </summary>
+    @if (Model.EditFormId is not null)
+    {
+        <div class="WirePath-edit">
+            <label class="Field">
+                <span class="Field-label small">Edit as JSON <span class="muted">(sent as written)</span></span>
+                <textarea name="raw" form="@Model.EditFormId" class="form-control input-block" rows="4" spellcheck="false">@Model.Body</textarea>
+            </label>
+            <div class="row mt-2">
+                <button type="submit" form="@Model.EditFormId" name="rawEdited" value="true" class="btn btn-sm">Run as written</button>
+                <span class="Field-hint">Leave it as it is and the bar's query is sent.</span>
+            </div>
+        </div>
+    }
+    else if (!string.IsNullOrEmpty(Model.Body))
+    {
+        <pre class="WirePath-edit mono">@Model.Body</pre>
+    }
+</details>

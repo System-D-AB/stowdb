@@ -1,0 +1,9 @@
+@page "/shell"
+@model Stow.Explorer.Pages.ShellActionsModel
+@{
+    ViewData["Title"] = "Tree";
+}
+@* The page form of the tree filter: the shell with a note in the pane. The patch form replaces #tree only. *@
+<div class="pane-pad">
+    <p class="muted">The tree is filtered by <strong>@Model.Filter</strong>. Pick a node, or clear the filter.</p>
+</div>

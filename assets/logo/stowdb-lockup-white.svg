@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="64" viewBox="0 0 300 64" font-family="Manrope, sans-serif">
+  <rect x="18" y="8" width="36" height="12" rx="6" fill="#FFFFFF"></rect>
+  <rect x="10" y="26" width="36" height="12" rx="6" fill="#FFFFFF"></rect>
+  <rect x="22" y="44" width="32" height="12" rx="6" fill="#FFFFFF"></rect>
+  <text x="76" y="46" font-size="42" font-weight="800" letter-spacing="-1.7" fill="#FFFFFF">StowDB</text>
+</svg>

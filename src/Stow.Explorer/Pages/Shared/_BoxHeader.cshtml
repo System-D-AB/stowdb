@@ -1,0 +1,15 @@
+@model BoxHeader
+@* The stow_box pane's heading and its three views (spec 007-0 R4.2, UnderlineTabs). *@
+<div class="PaneHeader">
+    <div class="PaneTitle">
+        <h1>@Model.Box</h1>
+        <span class="Label mono">id · @Model.IdType</span>
+        <div class="grow"></div>
+        <a href="@Model.RefreshHref" class="btn-icon" vx-get vx-target="#pane" aria-label="Refresh" title="Refresh">↻</a>
+    </div>
+    <nav class="UnderlineNav" aria-label="Box views">
+        <a href="@Addresses.Documents(Model.Db, Model.Box)" vx-get vx-target="#pane" aria-current="@(Model.View == "documents" ? "page" : null)">Documents</a>
+        <a href="@Addresses.Schema(Model.Db, Model.Box)" vx-get vx-target="#pane" aria-current="@(Model.View == "schema" ? "page" : null)">Schema</a>
+        <a href="@Addresses.Indexes(Model.Db, Model.Box)" vx-get vx-target="#pane" aria-current="@(Model.View == "indexes" ? "page" : null)">Indexes @if (Model.IndexCount is { } n) { <span class="Counter">@n</span> }</a>
+    </nav>
+</div>

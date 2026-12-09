@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- Brand is StowDB, code is Stow.* (playbook § 9), so the package id and the
+         assembly name differ deliberately. -->
+    <OutputType>Exe</OutputType>
+    <StartupObject>Stow.Server.Local.LocalConsole.Program</StartupObject>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>stowdb-local</ToolCommandName>
+    <PackageId>StowDB.Local</PackageId>
+    <!--
+      Shipped separately from Stow.Server on purpose (V17.3, renamed by V21).
+
+      Local is the *same server* - it calls StowServerApp.Build, and there is no second
+      implementation. What is separated is the *packaging*, not the server: StartAsync mints an
+      admin credential and starts a listener, and V17.3's stated risk is precisely that "a
+      convenient unauthenticated build escaped its intended context". Inside Stow.Server that
+      entry point ships in every production deployment and anything loading the assembly can
+      call it. As its own package, using it is a deliberate reference.
+
+      Nothing here needs internals - every type it touches is public - so the split costs
+      nothing beyond this file.
+    -->
+  </PropertyGroup>
+
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Stow.Server\Stow.Server.csproj" />
+    <ProjectReference Include="..\Stow.Storage.Crystal\Stow.Storage.Crystal.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,39 @@
+<Project>
+  <!--
+    Central package management: every package StowDB uses, at one version. This list is also the approved set:
+    Stow.Architecture.Tests fails when a project references a package that is not here.
+
+    FluentAssertions stays on 7.x (Apache-2.0); 8.x moved to a commercial license.
+  -->
+  <ItemGroup>
+    <!-- The Explorer's hypermedia mechanism (spec 007-0 R9), pinned exactly; Vaxel.Client arrives transitively. -->
+    <PackageVersion Include="Vaxel.AspNetCore" Version="[2.0.0]" />
+    <PackageVersion Include="Vaxel.Analyzers" Version="[2.0.0]" />
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.11" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageVersion Include="FluentAssertions" Version="7.2.0" />
+    <PackageVersion Include="FsCheck" Version="3.1.0" />
+    <PackageVersion Include="FsCheck.Xunit" Version="3.1.0" />
+    <PackageVersion Include="NSubstitute" Version="5.3.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="4.12.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.12.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="3.11.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Analyzer.Testing.XUnit" Version="1.1.2" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.CodeFix.Testing.XUnit" Version="1.1.2" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+    <!-- The server executable (spec 002): its two service lifetimes and its rolling file logs. -->
+    <PackageVersion Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Systemd" Version="10.0.0" />
+    <PackageVersion Include="Serilog.Extensions.Hosting" Version="9.0.0" />
+    <PackageVersion Include="Serilog.Sinks.File" Version="7.0.0" />
+    <PackageVersion Include="Serilog.Sinks.Console" Version="6.0.0" />
+    <!-- The storage kernel, pinned exactly. Only Stow.Storage.Kernel and Stow.Storage.Crystal reference it. -->
+    <PackageVersion Include="SystemD.Crystal" Version="[1.0.0]" />
+  </ItemGroup>
+</Project>
