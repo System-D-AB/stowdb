@@ -93,7 +93,19 @@ public class ExpressionVisitorTests
 
         json["field"].Should().Be("status");
         json["operator"].Should().Be("in");
-        ((IEnumerable<object?>)json["values"]!).Select(Wire).Should().Equal("\"open\"", "\"pending\"");
+        ((IEnumerable<object?>)json["value"]!).Select(Wire).Should().Equal("\"open\"", "\"pending\"");
+    }
+
+    [Fact]
+    public void ArrayContainsProperty_TranslatesToIn()
+    {
+        // C# 14 binds this to MemoryExtensions.Contains over a span (spec 018, finding 1).
+        string[] allowedStatuses = ["open", "pending"];
+        var json = StowExpressionVisitor.Translate<Order>(o => allowedStatuses.Contains(o.Status));
+
+        json["field"].Should().Be("status");
+        json["operator"].Should().Be("in");
+        ((IEnumerable<object?>)json["value"]!).Select(Wire).Should().Equal("\"open\"", "\"pending\"");
     }
 
     [Fact]

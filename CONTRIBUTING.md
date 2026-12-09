@@ -31,7 +31,8 @@ here is committed as the person who answers for it ([`product/playbook.md`](prod
 dotnet build Stow.slnx
 ```
 
-Requires the .NET 10 SDK (see `global.json`).
+Requires the .NET 10 SDK (see `global.json`), and **Node.js 22.6 or later** for the guide's TypeScript examples, which
+the test suite runs.
 
 Three executables are built:
 
@@ -54,6 +55,11 @@ Integration tests run against a real SystemD.Crystal store in a temporary direct
 needed. The conformance suites write their reports under `artifacts/conformance/`, which is not committed.
 `Stow.Server.Host.Tests` builds both release archives (two self-contained publishes) and runs the server and the tool
 from them; on Windows it needs `powershell.exe`.
+
+`Stow.Examples.Tests` runs every example of [the guide](docs/guide/README.md), in C# and in TypeScript, against a real
+server, and fails when the code a guide page shows differs from the example's `// #region show`. Change an example,
+then copy its region into the page; one example runs on its own with
+`dotnet run --project examples/dotnet/Stow.Examples -- <name>` or `node examples/node/<name>.ts`.
 
 `Stow.Architecture.Tests` holds the repository's shape: project and namespace names, the approved packages, which
 projects may reach storage, and the async rules. A new package is a decision: add it to `Directory.Packages.props` and

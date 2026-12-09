@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Spec 018: the guide's C# examples. An application on Stow.Client and nothing else of StowDB's, written as an
+       application would be: implicit usings and nullable references on, unlike the repository's own projects. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Stow.Examples</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\Stow.Client\Stow.Client.csproj" />
+    <ProjectReference Include="..\..\..\src\Stow.Analyzers\Stow.Analyzers.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- As `using Stow.Client;` at the top of every file: the guide says so once. -->
+    <Using Include="Stow.Client" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\data\shop.json" Link="shop.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

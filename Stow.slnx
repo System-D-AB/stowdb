@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/examples/">
+    <Project Path="examples/dotnet/Stow.Examples/Stow.Examples.csproj" />
+  </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/Stow.Sample.Shop/Stow.Sample.Shop.csproj" />
   </Folder>
@@ -25,6 +28,7 @@
     <Project Path="tests/Stow.Analyzers.Tests/Stow.Analyzers.Tests.csproj" />
     <Project Path="tests/Stow.Architecture.Tests/Stow.Architecture.Tests.csproj" />
     <Project Path="tests/Stow.Client.Tests/Stow.Client.Tests.csproj" />
+    <Project Path="tests/Stow.Examples.Tests/Stow.Examples.Tests.csproj" />
     <Project Path="tests/Stow.Execution.Tests/Stow.Execution.Tests.csproj" />
     <Project Path="tests/Stow.Http.Conformance/Stow.Http.Conformance.csproj" />
     <Project Path="tests/Stow.Index.Conformance/Stow.Index.Conformance.csproj" />

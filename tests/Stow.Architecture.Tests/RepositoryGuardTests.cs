@@ -112,6 +112,39 @@ public sealed class RepositoryGuardTests
             .Should().Equal(["https://api.nuget.org/v3/index.json"], "nuget.org is the only package source");
     }
 
+    /// <summary>The approved npm packages (spec 018): development tools only. Adding one is a decision, made here.</summary>
+    private static readonly string[] ApprovedNpmPackages = ["typescript"];
+
+    /// <summary>
+    /// Spec 018: a <c>package.json</c> holds only approved packages, each pinned to an exact version, as development
+    /// dependencies; nothing runs on a package at run time, and its lockfile is committed beside it.
+    /// </summary>
+    [Fact]
+    public void Npm_packages_are_the_approved_set_pinned_and_for_development_only()
+    {
+        var repo = RepoRoot();
+        var manifests = Directory.EnumerateFiles(repo, "package.json", SearchOption.AllDirectories)
+            .Where(path => !IsBuildOutput(path) && !path.Contains($"{Path.DirectorySeparatorChar}node_modules{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
+            .ToList();
+        manifests.Should().NotBeEmpty("the guide's TypeScript examples have one");
+        foreach (var manifest in manifests)
+        {
+            using var json = System.Text.Json.JsonDocument.Parse(File.ReadAllText(manifest));
+            var name = Path.GetRelativePath(repo, manifest);
+            json.RootElement.TryGetProperty("dependencies", out _).Should().BeFalse($"{name} has no run-time dependency");
+            if (json.RootElement.TryGetProperty("devDependencies", out var dev))
+            {
+                foreach (var package in dev.EnumerateObject())
+                {
+                    ApprovedNpmPackages.Should().Contain(package.Name, $"{name} uses only approved npm packages");
+                    package.Value.GetString().Should().MatchRegex(@"^\d+\.\d+\.\d+$", $"{name} pins {package.Name} to an exact version");
+                }
+            }
+
+            File.Exists(Path.Combine(Path.GetDirectoryName(manifest)!, "package-lock.json")).Should().BeTrue($"{name} has its lockfile beside it");
+        }
+    }
+
     [Theory]
     [InlineData("Stow.Engine")]
     [InlineData("Stow.Server")]

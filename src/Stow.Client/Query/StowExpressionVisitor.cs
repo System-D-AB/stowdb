@@ -184,13 +184,14 @@ public static class StowExpressionVisitor
 
                 if (source is not null && item is not null)
                 {
+                    source = Unspan(source);
                     if (MemberChain(item) is { } itemChain)
                     {
                         // list.Contains(doc.Prop) -> "in"
                         var memberType = MemberType(itemChain[^1]);
                         var values = ((IEnumerable)Evaluate(source)!).Cast<object?>()
                             .Select(v => (object?)serializer.SerializeValue(v, memberType)).ToList();
-                        return new Dictionary<string, object?> { ["field"] = root.Path(itemChain), ["operator"] = "in", ["values"] = values };
+                        return new Dictionary<string, object?> { ["field"] = root.Path(itemChain), ["operator"] = "in", ["value"] = values };
                     }
 
                     if (MemberChain(source) is { } sourceChain)
@@ -285,6 +286,24 @@ public static class StowExpressionVisitor
             : collection.GetInterfaces().Append(collection)
                 .FirstOrDefault(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IEnumerable<>))
                 ?.GetGenericArguments()[0] ?? typeof(object);
+
+    /// <summary>
+    /// C# 14 binds <c>array.Contains(x)</c> to <c>MemoryExtensions.Contains</c>, wrapping the array in an implicit
+    /// conversion to a span. A span cannot be evaluated into an object, so the conversion is removed and the array is
+    /// used as it is.
+    /// </summary>
+    private static Expression Unspan(Expression expression) => expression switch
+    {
+        MethodCallExpression { Method.Name: "op_Implicit", Arguments.Count: 1 } conversion
+            when IsSpan(conversion.Type) => conversion.Arguments[0],
+        UnaryExpression { NodeType: ExpressionType.Convert } conversion
+            when IsSpan(conversion.Type) => conversion.Operand,
+        _ => expression,
+    };
+
+    private static bool IsSpan(Type type) =>
+        type.IsGenericType
+        && (type.GetGenericTypeDefinition() == typeof(ReadOnlySpan<>) || type.GetGenericTypeDefinition() == typeof(Span<>));
 
     private static object? Evaluate(Expression expression)
     {

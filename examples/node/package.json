@@ -1,0 +1,13 @@
+{
+  "name": "stowdb-examples",
+  "private": true,
+  "description": "The guide's TypeScript examples (spec 018). They call StowDB's HTTP API with fetch, and have no runtime dependency.",
+  "type": "module",
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "check": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
