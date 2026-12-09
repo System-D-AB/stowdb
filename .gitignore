@@ -64,3 +64,6 @@ admin.token
 .env.*
 
 # Agents' local instruction and working files are excluded on each machine, in .git/info/exclude (playbook § 10).
+
+# npm: packages are restored from the lockfile, never committed.
+node_modules/

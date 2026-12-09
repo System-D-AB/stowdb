@@ -94,6 +94,7 @@ StowDB's container of documents is a **box** on the API (V70). Inside StowDB's o
 | [`../engineering/observability.md`](../engineering/observability.md) | Health, metrics and diagnostics. |
 | [`../engineering/backup-and-restore.md`](../engineering/backup-and-restore.md) | Backup and restore. |
 | [`../engineering/distribution/tools-README.md`](../engineering/distribution/tools-README.md) | The operator's tool, `stowdb`. It ships in the tools archive. |
+| [`../docs/guide/`](../docs/guide/README.md) | How to use StowDB, one task a page, in C# and TypeScript. |
 | [`../engineering/query-operations.md`](../engineering/query-operations.md) | Operating queries. |
 | [`../engineering/http-conformance.md`](../engineering/http-conformance.md), [`../engineering/index-conformance.md`](../engineering/index-conformance.md) | The conformance suites. |
 

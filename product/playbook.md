@@ -92,6 +92,7 @@ Each kind of truth is kept in exactly one place; restating it creates contradict
 | What a query means | [`../engineering/algebra.md`](../engineering/algebra.md) |
 | How it physically works, and what it costs | `../engineering/*.md` |
 | What is being built | `specs/` |
+| How to use it | [`../docs/guide/`](../docs/guide/README.md), every example run in the test suite (spec 018) |
 
 **The protocol lives in one file.** Every endpoint, header, reply shape, error code and naming rule is defined there,
 and conformance tests parse its tables against a running server in both directions. No other document restates it.

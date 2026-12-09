@@ -1,0 +1,58 @@
+{
+  "//": "The examples' shop (spec 018 design § 2). Both languages seed it exactly as written, so every example's answer can be read by eye. Ids are fixed so an example can name one.",
+  "boxes": {
+    "products": {
+      "indexes": [
+        { "name": "ix_sku", "unique": true, "fields": [ { "path": "sku", "type": "string" } ] },
+        { "name": "ix_category", "fields": [ { "path": "category", "type": "string" } ] },
+        { "name": "ix_price", "kind": "range", "fields": [ { "path": "price", "type": "number" } ] },
+        { "name": "ix_tags", "fields": [ { "path": "tags", "type": "string", "isArray": true } ] }
+      ],
+      "documents": [
+        { "id": "01920000000070008000000000000101", "sku": "MUG-1", "name": "Mug", "category": "kitchen", "price": 12.5, "tags": ["ceramic", "gift"], "stock": 40 },
+        { "id": "01920000000070008000000000000102", "sku": "NB-1", "name": "Notebook", "category": "office", "price": 18, "tags": ["paper", "eco"], "stock": 120 },
+        { "id": "01920000000070008000000000000103", "sku": "LAMP-1", "name": "Lamp", "category": "home", "price": 45, "tags": ["light"], "stock": 8 },
+        { "id": "01920000000070008000000000000104", "sku": "KET-1", "name": "Kettle", "category": "kitchen", "price": 60, "tags": ["steel"], "stock": 15 },
+        { "id": "01920000000070008000000000000105", "sku": "PEN-1", "name": "Pen", "category": "office", "price": 3.2, "tags": ["eco"], "stock": 500 },
+        { "id": "01920000000070008000000000000106", "sku": "CHR-1", "name": "Chair", "category": "home", "price": 120, "tags": [], "stock": 4 },
+        { "id": "01920000000070008000000000000107", "sku": "TEA-1", "name": "Teapot", "category": "kitchen", "price": 32, "tags": ["ceramic", "gift"], "stock": 22 },
+        { "id": "01920000000070008000000000000108", "sku": "STP-1", "name": "Stapler", "category": "office", "price": 9.9, "tags": [], "stock": 60 }
+      ]
+    },
+    "customers": {
+      "indexes": [
+        { "name": "ix_email", "unique": true, "ignoreCase": true, "fields": [ { "path": "email", "type": "string" } ] },
+        { "name": "ix_tier", "fields": [ { "path": "tier", "type": "string" } ] },
+        { "name": "ix_phone", "fields": [ { "path": "phone", "type": "string" } ] },
+        { "name": "ix_home_city", "fields": [ { "path": "home.city", "type": "string" } ] },
+        { "name": "ix_joinedAt", "kind": "range", "fields": [ { "path": "joinedAt", "type": "timestamp" } ] }
+      ],
+      "documents": [
+        { "id": "01920000000070008000000000000201", "name": "Ada Lovelace", "email": "ada@example.com", "tier": "gold", "phone": "+44 20 0000 0001", "home": { "city": "London" }, "joinedAt": "2026-01-15T09:00:00Z" },
+        { "id": "01920000000070008000000000000202", "name": "Alan Turing", "email": "alan@example.com", "tier": "silver", "home": { "city": "Manchester" }, "joinedAt": "2026-02-20T10:30:00Z" },
+        { "id": "01920000000070008000000000000203", "name": "Grace Hopper", "email": "grace@example.com", "tier": "gold", "home": { "city": "Arlington" }, "joinedAt": "2026-03-05T14:00:00Z" },
+        { "id": "01920000000070008000000000000204", "name": "Edsger Dijkstra", "email": "edsger@example.com", "tier": "basic", "phone": "+31 10 000 0004", "home": { "city": "Rotterdam" }, "joinedAt": "2026-04-11T08:15:00Z" },
+        { "id": "01920000000070008000000000000205", "name": "Barbara Liskov", "email": "barbara@example.com", "tier": "silver", "home": { "city": "Boston" }, "joinedAt": "2026-05-02T16:45:00Z" }
+      ]
+    },
+    "orders": {
+      "indexes": [
+        { "name": "ix_customerId", "fields": [ { "path": "customerId", "type": "guid" } ] },
+        { "name": "ix_status", "fields": [ { "path": "status", "type": "string" } ] },
+        { "name": "ix_total", "kind": "range", "fields": [ { "path": "total", "type": "number" } ] },
+        { "name": "ix_lines_sku", "fields": [ { "path": "lines[].sku", "type": "string", "isArray": true } ] },
+        { "name": "ix_status_newest", "direction": "desc", "fields": [ { "path": "status", "type": "string" }, { "path": "placedAt", "type": "timestamp" } ] }
+      ],
+      "documents": [
+        { "id": "01920000000070008000000000000301", "customerId": "01920000000070008000000000000201", "status": "open", "total": 25, "placedAt": "2026-06-01T09:00:00Z", "lines": [ { "sku": "MUG-1", "quantity": 2 } ] },
+        { "id": "01920000000070008000000000000302", "customerId": "01920000000070008000000000000201", "status": "paid", "total": 45, "placedAt": "2026-06-02T10:00:00Z", "lines": [ { "sku": "LAMP-1", "quantity": 1 } ] },
+        { "id": "01920000000070008000000000000303", "customerId": "01920000000070008000000000000202", "status": "shipped", "total": 120, "placedAt": "2026-06-03T11:00:00Z", "lines": [ { "sku": "CHR-1", "quantity": 1 } ] },
+        { "id": "01920000000070008000000000000304", "customerId": "01920000000070008000000000000203", "status": "open", "total": 150, "placedAt": "2026-06-04T12:00:00Z", "lines": [ { "sku": "KET-1", "quantity": 2 }, { "sku": "TEA-1", "quantity": 1 } ] },
+        { "id": "01920000000070008000000000000305", "customerId": "01920000000070008000000000000204", "status": "paid", "total": 21.2, "placedAt": "2026-06-05T13:00:00Z", "lines": [ { "sku": "NB-1", "quantity": 1 }, { "sku": "PEN-1", "quantity": 1 } ] },
+        { "id": "01920000000070008000000000000306", "customerId": "01920000000070008000000000000205", "status": "open", "total": 9.9, "placedAt": "2026-06-06T14:00:00Z", "lines": [ { "sku": "STP-1", "quantity": 1 } ] },
+        { "id": "01920000000070008000000000000307", "customerId": "01920000000070008000000000000202", "status": "paid", "total": 64, "placedAt": "2026-06-07T15:00:00Z", "lines": [ { "sku": "TEA-1", "quantity": 2 } ] },
+        { "id": "01920000000070008000000000000308", "customerId": "01920000000070008000000000000203", "status": "shipped", "total": 37.5, "placedAt": "2026-06-08T16:00:00Z", "lines": [ { "sku": "MUG-1", "quantity": 3 } ] }
+      ]
+    }
+  }
+}

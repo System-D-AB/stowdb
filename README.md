@@ -169,6 +169,8 @@ this repository: `scripts\package.bat -Version 2.0.0 -Rid win-x64` (or `linux-x6
 
 ## Learn more
 
+- **[The guide](docs/guide/README.md)**: every task, one a page, in C# and TypeScript, each example run against a real
+  server in the test suite.
 - [The HTTP API](engineering/STOW-PROTOCOL.md): every endpoint, query form and error code.
 - [The .NET client](engineering/client.md).
 - [What StowDB is](product/intro.md), [the decisions behind it](product/decisions.md), and

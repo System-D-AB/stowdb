@@ -191,14 +191,16 @@ renames a protocol field.
 ## 1. Quick start
 
 A complete application, with a tour of fifteen checked steps: [`samples/Stow.Sample.Shop`](../samples/Stow.Sample.Shop/README.md)
-(`dotnet run --project samples/Stow.Sample.Shop`).
+(`dotnet run --project samples/Stow.Sample.Shop`). Every task on its own, in C# and TypeScript, each example run in the
+test suite: [the guide](../docs/guide/README.md). The snippets below illustrate the design; the guide's are the ones
+that are checked.
 
 ### Registration via dependency injection
 
 ```csharp
 // Program.cs
 builder.Services.AddStowDatabase(
-    "Server=http://localhost:5080;Database=store_db;Timeout=15;Retries=3",
+    "Server=http://localhost:5500;Database=store_db;Timeout=15;Retries=3",
     o => o.Token = builder.Configuration["Stow:Token"]);
 ```
 
@@ -215,7 +217,7 @@ public class Order
     [Indexed]
     public string CustomerId { get; set; } = string.Empty;
 
-    [Indexed("range")]
+    [Indexed(Kind = IndexKind.Range)]
     public decimal TotalAmount { get; set; }
 
     [Indexed]

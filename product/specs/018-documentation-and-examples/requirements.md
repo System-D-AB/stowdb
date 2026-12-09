@@ -1,6 +1,7 @@
 # 018 — Documentation and examples
 
-> **Status:** drafted 2026-12-09. **Decides from:** V3 (the wire is public; StowDB is usable from any language), V4
+> **Status:** approved and implemented 2026-12-09 (all tasks; see `tasks.md` for what was done differently and what
+> the examples found). **Decides from:** V3 (the wire is public; StowDB is usable from any language), V4
 > (.NET clients are typed; other languages get the wire), V7 (what a stow_box can answer is published), V30 and V32
 > (the closed query surface, refused by name), V53 (correctness is the algebra's), V79 (`where` has a text spelling),
 > V80 (a page is bounded by bytes). **Depends on:** 002 (the server and the release archives an example starts from).
@@ -128,6 +129,9 @@ Clusters are not part of rc1 (the maintainer's decision, 2026-12-09), so the gui
 - A documentation website. The guide is Markdown in the repository; publishing it elsewhere is a later decision.
 
 ## Open questions
+
+*Answered 2026-12-09, when the maintainer approved the spec: 1 to 3 as recommended. 4 stays open: the addendum to V34
+is the maintainer's to write.*
 
 1. **Where the guide lives.** *Recommended: `docs/guide/`.* It is a new kind of document: for users of StowDB, where
    `engineering/` is for those who build it, and `product/` for why. Playbook § 3's table gains one row: *How to use
