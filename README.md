@@ -27,6 +27,12 @@ A few ideas are all you need:
 
 ## How it works
 
+**Install the client.** One package holds the client and its build-time checks:
+
+```bash
+dotnet add package StowDB.Client --prerelease
+```
+
 **Write ordinary C#.** A class is a document. Put `[Indexed]` on the fields you will query.
 
 ```csharp
@@ -142,9 +148,11 @@ page. Only a missing `next` means the end, so do not stop at a page shorter than
 
 ## Try it
 
-Run the development server from this repository (it needs the .NET 10 SDK):
+Clone the repository and run the development server (it needs the .NET 10 SDK):
 
 ```bash
+git clone https://github.com/System-D-AB/stowdb.git
+cd stowdb
 dotnet run --project src/Stow.Server.Local -- --dir ./.stowdb
 ```
 
@@ -159,7 +167,8 @@ dotnet run --project samples/Stow.Sample.Shop
 
 ## Run it in production
 
-StowDB ships as two archives per platform. The **server archive** holds `stowdbs`, its configuration and scripts
+StowDB ships as two archives per platform, downloaded from the repository's
+[releases](https://github.com/System-D-AB/stowdb/releases). The **server archive** holds `stowdbs`, its configuration and scripts
 that run it in a console, as a Windows service or as a systemd unit. On its first start it writes an admin token to
 `config/admin.token`. The **tools archive** holds `stowdb`, for backup and restore.
 
@@ -176,6 +185,7 @@ this repository: `scripts\package.bat -Version 2.0.0 -Rid win-x64` (or `linux-x6
 - [What StowDB is](product/intro.md), [the decisions behind it](product/decisions.md), and
   [how work is done here](product/playbook.md).
 - [Contributing](CONTRIBUTING.md).
+- The source: [github.com/System-D-AB/stowdb](https://github.com/System-D-AB/stowdb).
 
 StowDB is built on [SystemD.Crystal](https://www.nuget.org/packages/SystemD.Crystal), a storage kernel: Crystal keeps
 the bytes safe, StowDB gives them meaning. It is licensed under the [Apache License 2.0](LICENSE).

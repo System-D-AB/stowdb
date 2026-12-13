@@ -15,7 +15,9 @@ namespace Stow.Examples.Tests;
 /// <summary>
 /// Spec 018 R5: the guide shows the code that runs. Every block in a page marked with an example is, character for
 /// character, the <c>show</c> region of that example's file; every example appears in the guide; and no C# or
-/// TypeScript appears in the guide unmarked.
+/// TypeScript appears in the guide unmarked. The StowDB.Client package's readme is held to the same rules (spec 020
+/// R3.2). An example's file may have several <c>show</c> regions (a model and the calls on it); its block is them in
+/// order, a blank line between.
 /// </summary>
 public sealed partial class GuideTests
 {
@@ -35,7 +37,8 @@ public sealed partial class GuideTests
                 (Path.GetFileName(page), m.Groups["name"].Value, f.Groups["lang"].Value, f.Groups["code"].Value))));
 
     private static IEnumerable<string> GuidePages() =>
-        Directory.Exists(Repo.Guide) ? Directory.EnumerateFiles(Repo.Guide, "*.md").OrderBy(p => p, StringComparer.Ordinal) : [];
+        (Directory.Exists(Repo.Guide) ? Directory.EnumerateFiles(Repo.Guide, "*.md").OrderBy(p => p, StringComparer.Ordinal).AsEnumerable() : [])
+        .Append(Repo.PackageReadme);
 
     /// <summary>The <c>show</c> region of an example in a language; null when the example has no file in it.</summary>
     private static string? Show(string name, string lang)
@@ -53,8 +56,10 @@ public sealed partial class GuideTests
             return null;
         }
 
-        var region = ShowRegion().Match(File.ReadAllText(file));
-        return region.Success ? Dedent(region.Groups["code"].Value) : throw new InvalidOperationException($"{file} has no '// #region show'.");
+        var regions = ShowRegion().Matches(File.ReadAllText(file));
+        return regions.Count > 0
+            ? string.Join("\n\n", regions.Select(r => Dedent(r.Groups["code"].Value)))
+            : throw new InvalidOperationException($"{file} has no '// #region show'.");
     }
 
     /// <summary>The lines with their common indentation removed, and line endings as LF.</summary>

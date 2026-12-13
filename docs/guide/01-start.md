@@ -5,21 +5,24 @@ and from TypeScript.
 
 ## Run a server
 
-For development, run the development server from the repository. It needs the .NET 10 SDK:
+For development, run the development server from the [repository](https://github.com/System-D-AB/stowdb). It needs the .NET 10 SDK:
 
 ```bash
+git clone https://github.com/System-D-AB/stowdb.git
+cd stowdb
 dotnet run --project src/Stow.Server.Local -- --dir ./.stowdb
 ```
 
 It listens on `http://127.0.0.1:5500` and answers to the development token `stow_admin_admin`. It is for development
-only: it listens on loopback, and that token is well known. In production you run `stowdbs` from the release archive,
+only: it listens on loopback, and that token is well known. In production you run `stowdbs` from the server archive of a
+[release](https://github.com/System-D-AB/stowdb/releases),
 which writes its own admin token to `config/admin.token` on its first start; see the
 [operator's guide](../../engineering/distribution/server-README.md).
 
 ## Connect
 
-**C#.** Reference the .NET client and connect with a connection string. Every C# example in this guide starts with
-`using Stow.Client;`.
+**C#.** Install the .NET client, `dotnet add package StowDB.Client --prerelease`, and connect with a connection
+string. Every C# example in this guide starts with `using Stow.Client;`.
 
 ```text
 Server=http://127.0.0.1:5500;Token=stow_admin_admin

@@ -61,7 +61,7 @@ if (-not (Test-Path $OutputDir)) {
 function Publish-Project([string]$project, [string]$target) {
     Write-Host "Publishing self-contained $project..."
     $projectPath = Join-Path $repoRoot "src\$project\$project.csproj"
-    & dotnet publish $projectPath -c $Configuration -r $Rid --self-contained /p:Version=$Version -o $target --nologo -v quiet
+    & dotnet publish $projectPath -c $Configuration -r $Rid --self-contained /p:Version=$Version /p:InformationalVersion=$Version -o $target --nologo -v quiet
     if ($LASTEXITCODE -ne 0) {
         throw "dotnet publish of $project failed with exit code $LASTEXITCODE"
     }

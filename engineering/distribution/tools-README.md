@@ -5,7 +5,7 @@ when no server runs, on the data directory and the backup root itself. Every byt
 backup set; the tool chooses the way in and says what happened.
 
 This is StowDB {version}'s tools archive. It ships beside the server archive of the same release, as its own
-download.
+download, from https://github.com/System-D-AB/stowdb/releases.
 
 ## Installing
 

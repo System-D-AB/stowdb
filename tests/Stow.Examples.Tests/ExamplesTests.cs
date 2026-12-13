@@ -28,6 +28,7 @@ public sealed class ExamplesTests(ExampleServer server, ITestOutputHelper log)
     private static readonly Dictionary<string, string> CSharpOnly = new()
     {
         ["indexes/declare-from-model"] = "TypeScript types do not exist at run time",
+        ["package/first-steps"] = "the StowDB.Client package's readme, for .NET users (spec 020)",
     };
 
     private static readonly Dictionary<string, string> TypeScriptOnly = new()

@@ -262,6 +262,22 @@ The wire is defined in [`../engineering/STOW-PROTOCOL.md`](../engineering/STOW-P
   cloning and re-serializing every stored document was work the reply did not need.
 - The `take` ceiling stays at 1,000. Whether fewer, larger pages are worth having is a separate question.
 
+## V81 — The .NET client is one NuGet package, `StowDB.Client`, independent of the server
+
+**Decision (2026-12-13, spec 020).**
+
+- **One package:** `StowDB.Client` carries the client, its XML documentation and StowDB's analyzer
+  (`analyzers/dotnet/cs/`). `Stow.Analyzers` is not a package of its own, and no other project is a package.
+- **Independent of the server:** the package references no StowDB server, storage or kernel code. Its dependencies are
+  a named list of `Microsoft.Extensions.*` abstractions; adding one is a decision. A repository guard and a test that
+  installs the packed package into a new project hold both.
+- **Versioned with the release:** the package's version is the release's, the same as the server and tools archives
+  (V69) and the tag `v{version}`.
+- **Published by the maintainer**, never by a script: a version on nuget.org cannot be deleted.
+
+Why: an application installs one thing to get everything V4 promises, and the client's independence is what makes it
+a client of the public wire (V3) rather than a piece of the server.
+
 ## V5 — The protocol is stateless; the client holds caches, not sessions
 
 - No sessions, no server-side cursors, no connection state. Paging uses opaque continuation tokens (D13).
