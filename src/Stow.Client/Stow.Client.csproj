@@ -5,8 +5,34 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsAotCompatible>true</IsAotCompatible>
-    <Description>The official typed, resilient, batch-first .NET client driver for StowDB.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!--
+    The package StowDB.Client (spec 020): the client, its XML documentation and StowDB's analyzer, independent of the
+    server. Its dependencies are the four Microsoft.Extensions packages below and nothing else (R2.2); a repository
+    guard holds that.
+  -->
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
     <PackageId>StowDB.Client</PackageId>
+    <Description>The .NET client for StowDB, the correct, concise document database for .NET: typed queries checked at build time, and answers that say what happened.</Description>
+    <Authors>System D AB</Authors>
+    <Company>System D AB</Company>
+    <Product>StowDB</Product>
+    <Copyright>Copyright System D AB</Copyright>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/System-D-AB/stowdb</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/System-D-AB/stowdb.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <PackageTags>stowdb document-database database client</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <Deterministic>true</Deterministic>
   </PropertyGroup>
 
   <ItemGroup>
@@ -19,6 +45,17 @@
     <PackageReference Include="Microsoft.Extensions.Http" />
     <PackageReference Include="Microsoft.Extensions.Options" />
     <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+  </ItemGroup>
+
+  <!--
+    The analyzer travels inside this package (R1.1): built first, never referenced by the client's assembly, never a
+    package dependency, and packed where the compiler loads analyzers from.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\Stow.Analyzers\Stow.Analyzers.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <None Include="..\Stow.Analyzers\bin\$(Configuration)\netstandard2.0\Stow.Analyzers.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="README.md" Pack="true" PackagePath="" />
+    <None Include="..\..\assets\logo\stowdb-mark-ink-128.png" Pack="true" PackagePath="icon.png" Visible="false" />
   </ItemGroup>
 
 </Project>

@@ -7,7 +7,8 @@ storage kernel. This guide is for the operator who runs it. It ships in the serv
 
 ## 1. Quickstart
 
-1. Unpack the server archive (`stowdb-server-{version}-win-x64.zip`) into your StowDB root, for example `C:\stowdb`.
+1. Download the server archive (`stowdb-server-{version}-win-x64.zip`) from the release on
+   https://github.com/System-D-AB/stowdb/releases and unpack it into your StowDB root, for example `C:\stowdb`.
    It creates `server\{line}\`, this version line's own directory (see [Directory layout](#2-directory-layout));
    every path below is inside it.
 2. In `server\{line}\`, double-click `scripts\run.bat` (or run `scripts\run.ps1` in PowerShell).

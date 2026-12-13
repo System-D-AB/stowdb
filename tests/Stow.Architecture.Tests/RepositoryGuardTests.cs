@@ -145,6 +145,48 @@ public sealed class RepositoryGuardTests
         }
     }
 
+    /// <summary>
+    /// Spec 020 R2.2: StowDB.Client's dependencies. Adding one is a decision, made here; the package test holds the
+    /// packed package to the same list.
+    /// </summary>
+    private static readonly string[] ClientPackageDependencies =
+    [
+        "Microsoft.Extensions.DependencyInjection.Abstractions", "Microsoft.Extensions.Hosting.Abstractions",
+        "Microsoft.Extensions.Http", "Microsoft.Extensions.Options",
+    ];
+
+    /// <summary>
+    /// Spec 020 R1.2 and R2: the .NET client is one package, independent of the server. <c>Stow.Client</c> references
+    /// no project but the analyzer, and that only to pack it; the analyzer references no project and keeps Roslyn
+    /// private; the client's packages are the named list; and no other project is a package.
+    /// </summary>
+    [Fact]
+    public void The_client_package_stands_alone()
+    {
+        var repo = RepoRoot();
+        var client = XDocument.Load(Path.Combine(repo, "src", "Stow.Client", "Stow.Client.csproj"));
+        var analyzer = XDocument.Load(Path.Combine(repo, "src", "Stow.Analyzers", "Stow.Analyzers.csproj"));
+
+        client.Descendants("ProjectReference")
+            .Select(r => $"{Path.GetFileName((string)r.Attribute("Include")!)} ReferenceOutputAssembly={(string?)r.Attribute("ReferenceOutputAssembly")} PrivateAssets={(string?)r.Attribute("PrivateAssets")}")
+            .Should().Equal(["Stow.Analyzers.csproj ReferenceOutputAssembly=false PrivateAssets=all"],
+                "the client references no StowDB project; the analyzer is built to be packed, not referenced");
+        analyzer.Descendants("ProjectReference").Should().BeEmpty("the analyzer references no StowDB project");
+
+        client.Descendants("PackageReference").Select(r => (string)r.Attribute("Include")!).Order(StringComparer.Ordinal)
+            .Should().Equal(ClientPackageDependencies, "the client's dependencies are the named list");
+        analyzer.Descendants("PackageReference").Where(r => (string?)r.Attribute("PrivateAssets") != "all")
+            .Select(r => (string)r.Attribute("Include")!)
+            .Should().BeEmpty("Roslyn is private to the analyzer, never a dependency of the package");
+
+        XDocument.Load(Path.Combine(repo, "Directory.Build.props")).Descendants("IsPackable").Select(e => e.Value)
+            .Should().Equal(["false"], "no project is a package unless it says so");
+        ProjectFiles(repo)
+            .Where(csproj => XDocument.Load(csproj).Descendants("IsPackable").Any(e => e.Value.Trim() == "true"))
+            .Select(Path.GetFileName)
+            .Should().Equal(["Stow.Client.csproj"], "StowDB.Client is the one package");
+    }
+
     [Theory]
     [InlineData("Stow.Engine")]
     [InlineData("Stow.Server")]
@@ -242,7 +284,9 @@ public sealed class RepositoryGuardTests
     [Fact]
     public void Client_references_no_StowDB_project()
     {
-        ProjectReferences("Stow.Client").Should().BeEmpty(
+        // The analyzer is built to be packed inside the client's package (spec 020 R2.1): the client's assembly does
+        // not reference it, and it is no dependency. The_client_package_stands_alone holds that reference's form.
+        ProjectReferences("Stow.Client").Except(["Stow.Analyzers"]).Should().BeEmpty(
             "an application referencing Stow.Client takes in nothing else of StowDB's (spec 008 R2.1)");
     }
 

@@ -1,12 +1,20 @@
 # Stow.Client and Stow.Analyzers: architecture and usage (.NET first driver)
 
-StowDB provides a first-class, idiomatic .NET client (`Stow.Client`) and a Roslyn compile-time analyzer package
-(`Stow.Analyzers`).
+StowDB provides a first-class, idiomatic .NET client (`Stow.Client`) and a Roslyn compile-time analyzer
+(`Stow.Analyzers`). Both ship as **one NuGet package, `StowDB.Client`** (spec 020, V81): the client in `lib/net10.0/`
+with its XML documentation, and the analyzer in `analyzers/dotnet/cs/`, so installing the client brings the
+build-time checks.
+
+```bash
+dotnet add package StowDB.Client --prerelease
+```
 
 **The client owns its types.** Everything an application uses (`StowId`, the `[Box]`, `[StowId]`,
 `[StowField]`, `[StowIgnore]` and `[Indexed]` attributes, the conventions, write results, index kinds and states) is declared in `Stow.Client`, in the
 namespace `Stow.Client`, so one `using Stow.Client;` serves an application. The `StowDB.Client` package depends on no
-other StowDB package. It shares no assembly with the server: the wire
+StowDB package or project, only on `Microsoft.Extensions.DependencyInjection.Abstractions`,
+`Microsoft.Extensions.Hosting.Abstractions`, `Microsoft.Extensions.Http` and `Microsoft.Extensions.Options`; a
+repository guard and the package test hold that list. It shares no assembly with the server: the wire
 ([`STOW-PROTOCOL.md`](STOW-PROTOCOL.md)) is the only contract, and the few types that cross it on both sides are held
 to it by `ClientTypeAgreementTests` in the HTTP conformance suite (spec 008).
 

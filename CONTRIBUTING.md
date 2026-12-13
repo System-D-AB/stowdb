@@ -18,7 +18,11 @@ maintainer's go-ahead.
 
 ## After cloning
 
+The repository is [github.com/System-D-AB/stowdb](https://github.com/System-D-AB/stowdb):
+
 ```bash
+git clone https://github.com/System-D-AB/stowdb.git
+cd stowdb
 git config core.hooksPath scripts/git-hooks
 ```
 
@@ -43,7 +47,8 @@ Three executables are built:
 | `stowdb-local` | `src/Stow.Server.Local` | The development host: loopback only, a well-known token. The test suites start it in-process |
 
 `scripts\package.ps1 -Version <v> -Rid <rid>` builds a release: the server archive and the tools archive, in
-`artifacts\dist\`.
+`artifacts\dist\`. `scripts\pack.ps1 -Version <v>` builds the .NET client's package, `StowDB.Client`, with its
+symbols package, in `artifacts\nuget\` (spec 020).
 
 ## Tests
 
@@ -70,6 +75,24 @@ To check behaviour under load, with every answer verified:
 ```bash
 dotnet run --project tests/Stow.LoadHarness -c Release -- http://127.0.0.1:5500 <token> report.md --ramp 10:180 --verify
 ```
+
+## Releasing
+
+A release is one version, written the same everywhere: the tag `v{version}` on `main`, the archives and the package.
+For 2.0-rc1 the version is `2.0.0-rc1`.
+
+1. Tag the release commit `v{version}` and push the tag.
+2. From that commit, for each platform, `scripts\package.ps1 -Version {version} -Rid <rid>` (`win-x64`,
+   `linux-x64`, `linux-arm64`, `osx-arm64`), and `scripts\pack.ps1 -Version {version}`.
+3. Create the GitHub release from the tag (a pre-release for an `-rc`), and attach the eight archives.
+4. Publish the package with your nuget.org API key:
+
+   ```bash
+   dotnet nuget push artifacts/nuget/StowDB.Client.{version}.nupkg --api-key <key> --source https://api.nuget.org/v3/index.json
+   ```
+
+   The symbols package beside it is pushed with it. **A published version cannot be deleted from nuget.org**, only
+   unlisted: a mistake costs a version number.
 
 ## Coding style
 

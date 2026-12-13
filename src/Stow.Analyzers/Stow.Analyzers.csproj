@@ -10,7 +10,7 @@
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <NoWarn>$(NoWarn);RS2008;RS1038</NoWarn>
     <Description>Compile-time Roslyn analyzers and code fixes for StowDB queries and document models.</Description>
-    <PackageId>StowDB.Analyzers</PackageId>
+    <!-- Not a package of its own: it ships inside StowDB.Client (spec 020 R1.2). -->
   </PropertyGroup>
 
   <ItemGroup>

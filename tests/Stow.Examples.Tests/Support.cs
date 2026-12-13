@@ -21,6 +21,9 @@ internal static class Repo
 
     public static string Guide => Path.Combine(Root, "docs", "guide");
 
+    /// <summary>The StowDB.Client package's readme (spec 020 R3.2), checked as a guide page is.</summary>
+    public static string PackageReadme => Path.Combine(Root, "src", "Stow.Client", "README.md");
+
     public static string DotNet => Path.Combine(Root, "examples", "dotnet", "Stow.Examples");
 
     private static string Find()
